@@ -1902,14 +1902,14 @@ step
     .subzoneskip 134 --Gol'Bolar Quarry
 step
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .turnin 96408 >> Сдайте задание «Гость Дун Морога»
     .accept 96392 >> Возьмите задание «Стража Фарсена»
     .target Earthseer Farsen
 step
     .isOnQuest 96392
     .goto 1426/0,-1394.24,-5797.83
-    .gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Earthseer Farsen|r, чтобы увидеть его дальнее зрение
+    .gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Землевидец Фарсен|r, чтобы увидеть его дальнее зрение
     >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
     .target Earthseer Farsen
 step
@@ -1917,14 +1917,14 @@ step
     .aura -1293681 >> |cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
 step << skip
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
     .complete 96392,1 -- Use Farsen's Farsight
     .skipgossip
     .target Earthseer Farsen
 step
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     >>|cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
     .turnin 96392 >> Сдайте задание «Стража Фарсена»
     .accept 96390 >> Возьмите задание «Пресеките в зародыше»
@@ -2118,7 +2118,7 @@ step
 step
     #label OII
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .turnin 96390 >> Сдайте задание «Пресеките в зародыше»
     .turnin 96391 >> Сдайте задание «Подземная карта»
     .accept 96393 >> Возьмите задание «Вторжение в Старый Стальгорн»
@@ -2879,7 +2879,7 @@ step << skip
     .target William Pestle
     .goto 1429/0,31.92,-9460.38
     .accept 60 >> Возьмите задание «Свечи кобольдов»
-step << Mage/Rogue
+step << Mage/Rogue/Priest
     #completewith next
     .goto 1429/0,12.52,-9479.85,9 >> Поднимитесь наверх в таверне
 step << Mage
@@ -2893,6 +2893,11 @@ step << Rogue
     .target Keryn Sylvius
     .goto 1429/0,12.69,-9465.75
     .trainer >> Изучите заклинания своего класса
+step << Priest
+    .goto 1429/0,33.14,-9460.75
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ретиль Страж Природы
+    .trainer >>Изучите заклинания своего класса
+    .target Priestess Josetta
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Реми Повторюх
     .target Remy "Two Times"
@@ -2948,6 +2953,35 @@ step
     .accept 88 >> Возьмите задание «Принцесса должна умереть!»
     .target +Ma Stonefield
     .goto 1429/0,332.43,-9895.01--c:Elwynn Forest,34.660,84.483
+step
+    .goto 1429/0,-869.87,-9768.10
+    >>Убейте Принцесса. Собирайте с неё Ошейник
+    >>Принцесса |cRXP_WARN_нападёт вместе со своей свитой:|r Кабаний эскорт
+    >>Принцесса |cRXP_WARN_также применит|r |T132368:0|tСтремительный рывок |cRXP_WARN_наносящий большой урон|r
+    >>|cRXP_WARN_Накопите 100 ярости перед атакой на|r Принцесса << Warrior
+    >>|cRXP_WARN_Убедитесь, что |T136205:0|tУклонение |cRXP_WARN_готов. Если трудно, можно использовать забор с метательным оружием, чтобы злоупотребить путями и выиграть время|r << Rogue
+    >>|cRXP_WARN_Будьте готовы использовать|r |T134830:0|tПростое лечебное зелье
+    .link https://www.youtube.com/watch?v=GRrXOV-UvD4 >>|cRXP_WARN_Нажмите здесь, чтобы посмотреть видео|r << !Warrior
+    .complete 88,1 --Collect Brass Collar (x1)
+    .mob Princess
+step << Warlock
+    .isOnQuest 147
+    .goto 1429/0,-932.35,-9806.53
+    >>Убейте Сурена Каледон. Собирайте с неё Колье
+    >>Убейте Морган Вымогатель. Соберите с него Кольцо Вымогателя
+    >>|cRXP_WARN_Сосредоточьтесь на быстром убийстве Сурена Каледон|r
+    >>|cRXP_WARN_Применяйте|r |T136183:0|tСтрах |cRXP_WARN_на Морган Вымогатель постоянно|r
+    .complete 1688,1 --Surena's Choker (1)
+    .mob +Surena Caledon
+    .complete 147,1 -- The Collector's Ring (1)
+    .mob +Morgan the Collector
+step << Warlock
+    .goto 1429/0,-932.35,-9806.53
+    >>Убейте Сурена Каледон. Собирайте с неё Колье
+    >>|cRXP_WARN_Сосредоточьтесь на быстром убийстве Сурена Каледон|r
+    >>|cRXP_WARN_Применяйте|r |T136183:0|tСтрах |cRXP_WARN_на Морган Вымогатель постоянно|r
+    .complete 1688,1 --Surena's Choker (1)
+    .mob Surena Caledon
 
 --
 step << skip
@@ -3175,35 +3209,6 @@ step
     .mob +Prowler
     .complete 52,2 --Kill Young Forest Bear (x5)
     .mob +Young Forest Bear
-step << Warlock
-    .isOnQuest 147
-    .goto 1429/0,-932.35,-9806.53
-    >>Убейте Сурена Каледон. Собирайте с неё Колье
-    >>Убейте Морган Вымогатель. Соберите с него Кольцо Вымогателя
-    >>|cRXP_WARN_Сосредоточьтесь на быстром убийстве Сурена Каледон|r
-    >>|cRXP_WARN_Применяйте|r |T136183:0|tСтрах |cRXP_WARN_на Морган Вымогатель постоянно|r
-    .complete 1688,1 --Surena's Choker (1)
-    .mob +Surena Caledon
-    .complete 147,1 -- The Collector's Ring (1)
-    .mob +Morgan the Collector
-step << Warlock
-    .goto 1429/0,-932.35,-9806.53
-    >>Убейте Сурена Каледон. Собирайте с неё Колье
-    >>|cRXP_WARN_Сосредоточьтесь на быстром убийстве Сурена Каледон|r
-    >>|cRXP_WARN_Применяйте|r |T136183:0|tСтрах |cRXP_WARN_на Морган Вымогатель постоянно|r
-    .complete 1688,1 --Surena's Choker (1)
-    .mob Surena Caledon
-step
-    .goto 1429/0,-869.87,-9768.10
-    >>Убейте Принцесса. Собирайте с неё Ошейник
-    >>Принцесса |cRXP_WARN_нападёт вместе со своей свитой:|r Кабаний эскорт
-    >>Принцесса |cRXP_WARN_также применит|r |T132368:0|tСтремительный рывок |cRXP_WARN_наносящий большой урон|r
-    >>|cRXP_WARN_Накопите 100 ярости перед атакой на|r Принцесса << Warrior
-    >>|cRXP_WARN_Убедитесь, что |T136205:0|tУклонение |cRXP_WARN_готов. Если трудно, можно использовать забор с метательным оружием, чтобы злоупотребить путями и выиграть время|r << Rogue
-    >>|cRXP_WARN_Будьте готовы использовать|r |T134830:0|tПростое лечебное зелье
-    .link https://www.youtube.com/watch?v=GRrXOV-UvD4 >> |cRXP_WARN_Нажмите здесь, чтобы посмотреть видео|r << !Warrior
-    .complete 88,1 --Collect Brass Collar (x1)
-    .mob Princess
 step
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Стражник Томас
     .target Guard Thomas
@@ -3452,7 +3457,7 @@ step
     .target Gryan Stoutmantle
     .goto 1436/0,1045.12,-10508.80
     .accept 12 >> Возьмите задание «Народное ополчение»
-step
+step << skip
     #era
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Капитан Данувин
     .target Captain Danuvin
@@ -3729,7 +3734,6 @@ step
 step
     .goto 1432/0,-3146.73,-4837.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Norric Lochthane
-    >>|cRXP_WARN_Обязательно сдайте это до истечения 10 минут на|r |T1387609:0|tКувшин со снегом
     .turnin 86667 >> Сдайте задание «Снежный плен»
     .target Norric Lochthane
 step << Shaman
@@ -3761,7 +3765,7 @@ step
     .mob +Tunnel Rat Geomancer
     .mob +Tunnel Rat Digger
     .mob +Tunnel Rat Surveyor
-    .complete 94466,1 -- Fire Tar (1)
+    .complete 94466,1 << Shaman -- Fire Tar (1)
     .mob +Tunnel Rat Geomancer
 step
     #optional
@@ -4051,7 +4055,7 @@ step
     #optional
     .goto 1432/0,-2729.40,-5534.96
     .xp 13+9600 >> Гриндите до 9600+/11400 опыта
-    >>|cRXP_WARN_Если позже собираетесь пройти подземелье «Зал Тейнов» в Стальгорне, пропустите шаг|r
+    >>|cRXP_WARN_Если позже собираетесь пройти подземелье «Чертоги танов» в Стальгорне, пропустите шаг|r
 step << Shaman
     #completewith next
     .goto 1432/0,-2915.500,-5576.500,20,0
@@ -4165,6 +4169,7 @@ step << Dwarf Paladin
     .turnin 1783 >>Сдайте задание «Фолиант Божественности»
     .accept 1784 >>Возьмите задание «Фолиант Божественности»
     .use 6866
+    .addquestitem 6866,1783--Symbol of Life
     .target Narm Faulk
 step << Dwarf Paladin
     .goto 1426/0,-2004.94,-5863.50,20,0
@@ -4802,7 +4807,6 @@ step
 step
     .goto 1432/0,-3146.73,-4837.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Norric Lochthane
-    >>|cRXP_WARN_Обязательно сдайте это до истечения 10 минут на|r |T1387609:0|tКувшин со снегом
     .turnin 86667 >> Сдайте задание «Снежный плен»
     .target Norric Lochthane
 step
@@ -5217,14 +5221,14 @@ step
     >>|T135997:0|tРыло жутеклыка
     >>|T134185:0|tОкра
     >>|T134341:0|tПечень жутеклыка
-    -->>|T4548890:0|t[Изопружина голема]
+    >>|T4548890:0|t[Изопружина голема]
     -->>|T132995:0|t[Гиростабилизатор сборщика урожая]
     .collect 729,3,38,1 -- Stringy Vulture Meat (3)
     .collect 730,3,38,1 -- Murloc Eye (3)
     .collect 731,3,38,1 -- Goretusk Snout (3)
     .collect 732,3,38,1 -- Okra (3)
     .collect 723,8,22,1 -- Goretusk Liver (8)
-    --.collect 255007,14,92909,1 -- Golem Isospring (14)
+    .collect 255007,14,92909,1 -- Golem Isospring (14)
     --.collect 255010,5,92909,1 -- Harvester Gyrostabilizer (5)
 step << Human
     .goto 1453/0,484.200,-8832.500
@@ -5349,20 +5353,34 @@ step
     .isOnQuest 399
     .goto 1436/0,1602.67,-10629.67,75 >> Идите на ферму Алекстона
     >>|cRXP_WARN_По пути выполняйте другие цели заданий|r
-step << skip -- quests drop rate is beyond dreadful. over 50 kills to complete
+step
+    #optional
+    .itemcount 255007,10 -- only accepting this quest if they bought a bunch of isosprings from AH
     .goto 1436/0,1213.400,-10153.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ozwin Ironsprocket::253395 в амбаре
     .target Ozwin Ironsprocket::253395
     .accept 92909 >>Возьмите задание «Урожай жнецов»
 step
-    #sticky
+    .isNotOnQuest 92909
     #completewith bennytime
     >>Убейте Дозорный полей — они стоят на полях, мимо которых вы пробегаете
     >>Собирайте с них Окра и Бурдюк с маслом
     .mob Harvest Watcher
     .complete 9,1 --Havest Watcher slain (20)
     .collect 732,3,38,1 --Okra (3)
-    .collect 814,5,103,1 --Flask of Oil (5)
+    .collect 814,5,103,1,1 --Flask of Oil (5)
+step
+    #optional
+    .isOnQuest 92909
+    #completewith bennytime
+    >>Убейте Дозорный полей — они стоят на полях, мимо которых вы пробегаете
+    >>Соберите с них |cRXP_LOOT_Окра|r, |cRXP_LOOT_Бурдюки с маслом|r, |cRXP_LOOT_Изопружины голема|r и |cRXP_LOOT_Гиростабилизаторы сборщика урожая|r
+    .mob Harvest Watcher
+    .complete 9,1 --Havest Watcher slain (20)
+    .collect 732,3,38,1 --Okra (3)
+    .collect 814,5,103,1,1 --Flask of Oil (5)
+    .complete 92909,1 -- Golem Isosprings (14)
+    .complete 92909,2 -- Harvester Gyrostabilizer (5)
 step
     .goto 1436/0,1748.27,-10672.13
     >>Откройте Сундук Алекстона. Заберите оттуда Простой компас
@@ -5510,10 +5528,16 @@ step
     .goto 1436/0,1213.400,-10153.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ozwin Ironsprocket::253395
     .target Ozwin Ironsprocket::253395
-    .accept 92909 >>Возьмите задание «Урожай жнецов»
     .turnin 92909 >>Сдайте задание «Урожай жнецов»
     .itemcount 255007,14 -- Golem Isospring (14)
     .itemcount 255010,5 -- Harvester Gyrostabilizer (5)
+step
+    #optional
+    #completewith HarvestW
+    .isOnQuest 92909
+    >>Соберите с |cRXP_ENEMY_Дозорные полей|r |cRXP_LOOT_Изопружины голема|r и |cRXP_LOOT_Гиростабилизаторы сборщика урожая|r
+    .complete 92909,1 -- Golem Isosprings (14)
+    .complete 92909,2 -- Harvester Gyrostabilizer (5)
 step
     .isQuestAvailable 38
     .goto 1436/0,1132.27,-10146.67,60,0
@@ -5529,7 +5553,7 @@ step
     .complete 9,1 --Harvest Watcher (20)
     .mob Harvest Watcher
     .collect 732,3,38,1 --Okra (3)
-    .collect 814,5,103,1 --Flask of Oil (5)
+    .collect 814,5,103,1,1 --Flask of Oil (5)
 step
     .isQuestTurnedIn 38
     #label HarvestW
@@ -5543,9 +5567,25 @@ step
     .goto 1436/0,1460.22,-10224.83,60,0
     .goto 1436/0,1238.67,-9907.73
     >>Убейте Дозорный полей. Соберите с них Бурдюки с маслом
-    .mob Harvest Watcher
     .complete 9,1 --Harvest Watcher (20)
-    .collect 814,5,103,1 --Flask of Oil (5)
+    .mob Harvest Watcher
+    .collect 814,5,103,1,1 --Flask of Oil (5)
+step
+    .isOnQuest 92909
+    #optional
+    .goto 1436/0,1132.27,-10146.67,60,0
+    .goto 1436/0,1238.67,-9907.73,80,0
+    .goto 1436/0,1460.22,-10224.83,80,0
+    .goto 1436/0,1132.27,-10146.67,80,0
+    .goto 1436/0,1238.67,-9907.73,80,0
+    .goto 1436/0,1460.22,-10224.83,80,0
+    .goto 1436/0,1132.27,-10146.67,60,0
+    .goto 1436/0,1460.22,-10224.83,60,0
+    .goto 1436/0,1238.67,-9907.73
+    >>Убейте |cRXP_ENEMY_Дозорные полей|r. Соберите с них |cRXP_LOOT_Изопружины голема|r и |cRXP_LOOT_Гиростабилизаторы сборщика урожая|r
+    .complete 92909,1 -- Golem Isosprings (14)
+    .complete 92909,2 -- Harvester Gyrostabilizer (5)
+    .mob Harvest Watcher
 step
     #optional
     .isQuestComplete 9
@@ -5554,15 +5594,6 @@ step
 	.target Farmer Saldean
     .goto 1436/0,1055.27,-10128.70
     .turnin 9 >> Сдайте задание «Поля смерти»
-step
-    #optional
-    .goto 1436/0,1213.400,-10153.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ozwin Ironsprocket::253395
-    .target Ozwin Ironsprocket::253395
-    .accept 92909 >>Возьмите задание «Урожай жнецов»
-    .turnin 92909 >>Сдайте задание «Урожай жнецов»
-    .itemcount 255007,14 -- Golem Isospring (14)
-    .itemcount 255010,5 -- Harvester Gyrostabilizer (5)
 step
     .goto 1436/0,1179.52,-10382.57,75,0
     .goto 1436/0,1138.22,-10474.97,75,0
@@ -5599,7 +5630,6 @@ step
     .goto 1436/0,1213.400,-10153.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ozwin Ironsprocket::253395
     .target Ozwin Ironsprocket::253395
-    .accept 92909 >>Возьмите задание «Урожай жнецов»
     .turnin 92909 >>Сдайте задание «Урожай жнецов»
     .itemcount 255007,14 -- Golem Isospring (14)
     .itemcount 255010,5 -- Harvester Gyrostabilizer (5)
@@ -7429,600 +7459,8 @@ step << NightElf
     .isQuestComplete 963
 step
     #label DarkshoreEndNE --hidden step for #include
-step  << NightElf
-    #include 15-16 Loch Modan
-step << NightElf
-    .goto 1439/1,577.38,6371.35
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Груббер Блумп
-    .accept 1138 >> Возьмите задание «Дары моря»
-    .target Gubber Blump
-step
-    #optional
-    #completewith next
     +|cRXP_WARN_Нажмите Escape, затем перейдите в -> Настройки -> Управление|r
-    >>|cRXP_WARN_Включите «Клавиша взаимодействия» и назначьте клавишу на опцию «Взаимодействовать с целью»|r
-step
-    .goto 1439/1,438.72,7077.74--c:1439,38.213,28.754
---  .goto 1439,38.234,28.796
-    >>|cRXP_WARN_==СЛЕДИТЕ ЗА ШКАЛОЙ ДЫХАНИЯ==|r
-    >>|cRXP_WARN_Проплывите под водой к внешней стороне кормы корабля|r
-    >>|cRXP_WARN_В месте со стрелкой нажмите клавишу «Взаимодействие с целью», чтобы обыскать Денежный ящик Серебряной Зари снаружи корабля|r
-    >>|cRXP_WARN_Если не хотите этого делать, проплывите под водой на нижнюю палубу корабля и обыщите Денежный ящик Серебряной Зари внутри|r
-    .complete 982,1 --Silver Dawning's Lockbox (1)
-    .isOnQuest 982
-step
-    #label MistVeil
-    .goto 1439/1,349.11,7133.07--c:1439,39.581,27.487
---  .goto 1439,39.629,27.462
-    >>|cRXP_WARN_==СЛЕДИТЕ ЗА ШКАЛОЙ ДЫХАНИЯ==|r
-    >>|cRXP_WARN_Проплывите под водой к внешней стороне кормы корабля|r
-    >>|cRXP_WARN_В месте со стрелкой нажмите клавишу «Взаимодействие с целью», чтобы обыскать Денежный ящик Туманной Пелены снаружи корабля|r
-    >>|cRXP_WARN_Если не хотите этого делать, проплывите под водой на нижнюю палубу корабля и обыщите Денежный ящик Туманной Пелены внутри|r
-    .complete 982,2 --Mist Veil Lockbox (1)
-    .isOnQuest 982
-step
-    #optional
-    .goto 1439/1,197.15,6964.86--c:1439,41.901,31.339
-    >>Нажмите на Выброшенная на берег морская тварь
-    .accept 4723 >> Возьмите задание «Останки морской твари»
-    .isOnQuest 982
 
-
-----End of NE >1.49x catchup (everyone 1x) Final boat section----
-
-
-step
-    #optional
-    #completewith BoatSeaCreature
-    .goto 1439/1,47.22,6861.90,0--c:1439,44.190,33.697
-    >>Убейте Малорослый лунопард и Лунопард. Соберите с них Клык лунопарда
-    .complete 1002,1 -- Moonstalker Fang (6)
-    .mob Moonstalker Runt
-    .mob Moonstalker
-    .isOnQuest 1002
-step
-    #optional
-    #completewith BoatSeaCreature
-    .goto 1439/1,91.83,6883.29,0--c:1439,43.509,33.207
-    >>Убейте Птенец лесного долгонога. Соберите с них Мясо долгонога
-    >>|cRXP_WARN_Осторожно: они могут применить|r |T132307:0|tБегство |cRXP_WARN_при здоровье <30%|r
-    .collect 5469,5,2178,1 --Strider Meat (5)
-    .mob Foreststrider Fledgling
-step
-    #optional
-    #completewith BoatSeaCreature
-    >>Убейте Лунный совух. Собирайте с них |T132832:0|tНебольшое яйцо
-    >>|cRXP_WARN_Это понадобится позже для прокачки|r |T133971:0|tКулинария |cRXP_WARN_до 50|r
-    >>|cRXP_WARN_Не отклоняйтесь от маршрута ради этого сейчас. Просто не забывайте сохранять яйца и прикидывайте, сколько повышений навыка нужно до 50 кулинарии|r
-    .collect 6889,50,90,1,0x20,cooking --Small Egg (10-49)
-    .mob Young Moonkin
-    .mob Raging Moonkin
-    .mob Moonkin Oracle
-    .mob Moonkin
-    .subzoneskip 446 --BashalAran
-    .subzoneskip 452 --Mists Edge
---   .skill cooking,<10,1
-    .skill cooking,50,1 --XX Shows if cooking skill is between 10-50
-step
-    .goto 1439/1,-157.40,6207.81--c:1439,47.314,48.676
-    >>Нажмите на Таинственный красный кристалл
-    >>|cRXP_WARN_Осторожно с 2 группами по 2 Гневный лунный совух к западу от Таинственный красный кристалл: ближайшие друг к другу пары связаны поводком|r
-    .turnin 4812 >> Сдайте задание «Пока струится вода...»
-    .accept 4813 >> Возьмите задание «Скрытые фрагменты»
-step
-    #label BashalEnd
-    .goto 1439/1,48.66,6748.71--c:1439,44.168,36.289
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Астерион
-    .turnin 957 >> Сдайте задание «Башал'Аран»
-    .isOnQuest 957
-    .target Asterion
-step
-    #optional
-    #completewith CrabTurtle
-    >>Убейте Бешеный колючешерстный медведь
-    >>|cRXP_WARN_Осторожно: они применяют|r |T135914:0|tБешенство |cRXP_WARN_, если не убить их достаточно быстро (мгновенный ближний бой: снижает ВСЁ восстановление здоровья на 50% на 10 минут)|r
-    .complete 2138,1 -- Rabid Thistle Bear slain (20)
-    .mob Rabid Thistle Bear
-step
-    #label BoatSeaCreature
-    .goto 1439/1,197.15,6964.86--c:1439,41.901,31.339
-    >>Нажмите на Выброшенная на берег морская тварь
-    .accept 4723 >> Возьмите задание «Останки морской твари»
-step
-    #optional
-    #completewith CrabTurtle
-    >>Убейте Птенец лесного долгонога и Лесной долгоног. Соберите с них Мясо долгонога
-    >>|cRXP_WARN_Осторожно:|r Птенец лесного долгохода |T132307:0|tБегство |cRXP_WARN_при здоровье <30%|r
-    .collect 5469,5,2178,1 -- Strider Meat (5)
-    .mob Foreststrider Fledgling
-    .mob Foreststrider
-step
-    #optional
-    #completewith CrabTurtle
-    >>Убейте Малорослый лунопард и Лунопард. Соберите с них Клык лунопарда
-    .complete 1002,1 -- Moonstalker Fang (6)
-    .mob Moonstalker Runt
-    .mob Moonstalker
-    .isOnQuest 1002
-step
-    #label CrabTurtle
-    .goto 1439/1,47.88,7433.800
-    >>Нажмите на Выброшенная на берег морская черепаха
-    .accept 4725 >> Возьмите задание «Останки морской черепахи»
-step
-    #optional
-    #completewith next
-    .goto 1439/1,-6.10,7401.31,0--c:1439,45.004,21.344
-    .goto 1439/1,-203.18,7398.47,0--c:1439,48.013,21.409
-    .goto 1439/1,-312.37,7352.23,0--c:1439,49.680,22.468
-    .goto 1439/1,-6.10,7401.31,70,0--c:1439,45.004,21.344
-    .goto 1439/1,-36.49,7445.33,70,0--c:1439,45.468,20.336
-    .goto 1439/1,-160.15,7435.59,70,0--c:1439,47.356,20.559
-    .goto 1439/1,-203.18,7398.47,70,0--c:1439,48.013,21.409
-    .goto 1439/1,-242.42,7427.47,70,0--c:1439,48.612,20.745
-    .goto 1439/1,-312.37,7352.23,70,0--c:1439,49.680,22.468
-    .goto 1439/1,-288.33,7273.50,70,0--c:1439,49.313,24.271
-    >>Убейте Рифовый краб. Соберите с них Кусочки отличного крабьего мяса
-    >>|cRXP_WARN_Подумайте о пропуске части Рифовый краб 17-го уровня, если выпадет достойная добыча.|r |cRXP_WARN_Это задание не обязательно выполнять сейчас|r
-    >>|cRXP_WARN_Осторожно: они могут применить|r |T132155:0|tРазрыв мышц |cRXP_WARN_— мгновенную атаку на 30–55 ед. урона|r
-    .complete 1138,1 --Fine Crab Chunks (6)
-    .mob Reef Crawler
-step
-    .goto 1439/1,-386.39,7219.830
-    >>|cRXP_WARN_Используйте|r |T134865:0|tПустая пробирка |cRXP_WARN_у основания реки Скалистой|r
-    .complete 4762,1 --Cliffspring River Sample (1)
-    .use 12350
-step
-    #optional
-    #completewith next
-    .goto 1439/1,-406.56,7299.74,20,0--c:1439,51.118,23.670
-    .goto 1439/1,-417.70,7261.14,12 >>Поднимитесь по пандусу к Жужжалка 323--c:1439,51.288,24.554
-    .isQuestComplete 1002
-step
-    #optional
-    .goto 1439/1,-417.70,7261.14--c:1439,51.288,24.554
-    >>Нажмите на Жужжалка 323 на земле
-    .turnin 1002 >> Сдайте задание «Жужжалка 323»
-    .accept 1003 >> Возьмите задание «Жужжалка 525»
-    .isQuestComplete 1002
-step
-    .goto 1439/1,-417.70,7261.14--c:1439,51.288,24.554
-    >>Нажмите на Жужжалка 323 на земле
-    .accept 1003 >> Возьмите задание «Жужжалка 525»
-    .isQuestTurnedIn 1002
-
-
-----Start of Hunter/Druid 1x early Althalaxx section (for money+xp)----
-
-
-step << Hunter/Druid
-    #optional
-    #completewith Tower1
-    >>Убейте Бешеный колючешерстный медведь
-    >>|cRXP_WARN_Осторожно: они применяют|r |T135914:0|tБешенство |cRXP_WARN_, если не убить их достаточно быстро (мгновенный ближний бой: снижает ВСЁ восстановление здоровья на 50% на 10 минут)|r
-    .complete 2138,1 -- Rabid Thistle Bear slain (20)
-    .mob Rabid Thistle Bear
-step << Hunter/Druid
-    #optional
-    #completewith Tower1
-    >>Убейте Лесной долгоног. Соберите с них Мясо долгонога
-    .collect 5469,5,2178,1 -- Strider Meat (5)
-    .mob Foreststrider
-step << Hunter/Druid
-    #optional
-    #completewith Tower1
-    >>Убейте Лунопард. Соберите с них Клык лунопарда
-    .complete 1002,1 -- Moonstalker Fang (6)
-    .mob Moonstalker
-    .isOnQuest 1002
-step << Hunter/Druid
-    #optional
-    #completewith Tower1
-    .goto 1439/1,-406.56,7299.74,20,0--c:1439,51.118,23.670
-    .goto 1439/1,-430.93,7269.26,30,0--c:1439,51.490,24.368
-    .goto 1439/1,-659.06,7246.69,15 >>Направляйтесь к Балтул Удар Тени--c:1439,54.973,24.885
-    .isQuestAvailable 1002 << !NightElf/Hunter
-step << Hunter/Druid
-    #label Tower1
-    .goto 1439/1,-659.06,7246.69--c:1439,54.973,24.885
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Балтул Удар Тени
-    .turnin 965 >> Сдайте задание «Башня Алталакса»
-    .accept 966 >> Возьмите задание «Башня Алталакса»
-    .target Balthule Shadowstrike
-step << Hunter/Druid
-    #loop
-    .goto 1439/1,-675.96,7175.82,0--c:1439,55.231,26.508
-    .goto 1439/1,-739.04,7151.23,0--c:1439,56.194,27.071
-    .goto 1439/1,-729.41,7172.41,0--c:1439,56.047,26.586
-    .goto 1439/1,-675.96,7175.82,50,0--c:1439,55.231,26.508
-    .goto 1439/1,-685.00,7153.24,50,0--c:1439,55.369,27.025
-    .goto 1439/1,-710.81,7167.65,50,0--c:1439,55.763,26.695
-    .goto 1439/1,-714.22,7155.56,50,0--c:1439,55.815,26.972
-    .goto 1439/1,-739.04,7151.23,50,0--c:1439,56.194,27.071
-    .goto 1439/1,-778.08,7127.22,50,0--c:1439,56.790,27.621
-    .goto 1439/1,-810.04,7184.42,50,0--c:1439,57.278,26.311
-    .goto 1439/1,-794.85,7187.78,50,0--c:1439,57.046,26.234
-    .goto 1439/1,-761.97,7171.89,50,0--c:1439,56.544,26.598
-    .goto 1439/1,-729.41,7172.41,50,0--c:1439,56.047,26.586
-    .goto 1439/1,-709.50,7201.71,50,0--c:1439,55.743,25.915
-    >>Убейте Фанатик из клана Темной Нити. Соберите с них Истрепанный пергамент
-    .complete 966,1 --Worn Parchment (4)
-    .mob Dark Strand Fanatic
-step << Hunter/Druid
-    .goto 1439/1,-659.06,7246.69--c:1439,54.973,24.885
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Балтул Удар Тени
-    .turnin 966 >> Сдайте задание «Башня Алталакса»
-    .accept 967 >> Возьмите задание «Башня Алталакса»
-    .target Balthule Shadowstrike
-step << Hunter/Druid
-    #loop
-    .goto 1439/1,-571.03,7195.64,0--c:1439,53.629,26.054
-    .goto 1439/1,-608.70,7002.59,0--c:1439,54.204,30.475
-    .goto 1439/1,-318.60,7008.01,0--c:1439,49.775,30.351
-    .goto 1439/1,-260.89,7175.56,0--c:1439,48.894,26.514
-    .goto 1439/1,-571.03,7195.64,60,0--c:1439,53.629,26.054
-    .goto 1439/1,-514.38,7184.38,60,0--c:1439,52.764,26.312
-    .goto 1439/1,-533.04,7111.41,60,0--c:1439,53.049,27.983
-    .goto 1439/1,-588.72,7082.81,60,0--c:1439,53.899,28.638
-    .goto 1439/1,-608.70,7002.59,60,0--c:1439,54.204,30.475
-    .goto 1439/1,-416.32,6922.07,60,0--c:1439,51.267,32.319
-    .goto 1439/1,-378.46,6935.96,60,0--c:1439,50.689,32.001
-    .goto 1439/1,-386.91,7002.11,60,0--c:1439,50.818,30.486
-    .goto 1439/1,-318.60,7008.01,60,0--c:1439,49.775,30.351
-    .goto 1439/1,-318.66,7093.51,60,0--c:1439,49.776,28.393
-    .goto 1439/1,-326.91,7132.02,60,0--c:1439,49.902,27.511
-    .goto 1439/1,-304.38,7194.20,60,0--c:1439,49.558,26.087
-    .goto 1439/1,-260.89,7175.56,60,0--c:1439,48.894,26.514
-    .goto 1439/1,-203.77,7145.64,60,0--c:1439,48.022,27.199
-    >>Убейте Лесной долгоног. Соберите с них Мясо долгонога
-    .collect 5469,5,2178,1 -- Strider Meat (5)
-    .mob Foreststrider
-
-----End of Hunter/Druid 1x and SoD Warrior early Althalaxx section (for money+xp)----
-
-step
-    #optional
-    #completewith CliffCave
-    >>Убейте Бешеный колючешерстный медведь
-    >>|cRXP_WARN_Осторожно: они применяют|r |T135914:0|tБешенство |cRXP_WARN_, если не убить их достаточно быстро (мгновенный ближний бой: снижает ВСЁ восстановление здоровья на 50% на 10 минут)|r
-    .complete 2138,1 -- Rabid Thistle Bear slain (20)
-    .mob Rabid Thistle Bear
-step
-    #optional
-    #completewith CliffCave
-    >>Убейте Лунопард. Соберите с них Клык лунопарда
-    .complete 1002,1 -- Moonstalker Fang (6)
-    .mob Moonstalker
-    .isOnQuest 1002
-step
-    #optional
-    #loop
-    .goto 1439/1,-571.03,7195.64,0--c:1439,53.629,26.054
-    .goto 1439/1,-608.70,7002.59,0--c:1439,54.204,30.475
-    .goto 1439/1,-318.60,7008.01,0--c:1439,49.775,30.351
-    .goto 1439/1,-260.89,7175.56,0--c:1439,48.894,26.514
-    .goto 1439/1,-571.03,7195.64,60,0--c:1439,53.629,26.054
-    .goto 1439/1,-514.38,7184.38,60,0--c:1439,52.764,26.312
-    .goto 1439/1,-533.04,7111.41,60,0--c:1439,53.049,27.983
-    .goto 1439/1,-588.72,7082.81,60,0--c:1439,53.899,28.638
-    .goto 1439/1,-608.70,7002.59,60,0--c:1439,54.204,30.475
-    .goto 1439/1,-416.32,6922.07,60,0--c:1439,51.267,32.319
-    .goto 1439/1,-378.46,6935.96,60,0--c:1439,50.689,32.001
-    .goto 1439/1,-386.91,7002.11,60,0--c:1439,50.818,30.486
-    .goto 1439/1,-318.60,7008.01,60,0--c:1439,49.775,30.351
-    .goto 1439/1,-318.66,7093.51,60,0--c:1439,49.776,28.393
-    .goto 1439/1,-326.91,7132.02,60,0--c:1439,49.902,27.511
-    .goto 1439/1,-304.38,7194.20,60,0--c:1439,49.558,26.087
-    .goto 1439/1,-260.89,7175.56,60,0--c:1439,48.894,26.514
-    .goto 1439/1,-203.77,7145.64,60,0--c:1439,48.022,27.199
-    >>Убейте Лесной долгоног. Соберите с них Мясо долгонога
-    .collect 5469,5,2178,1 -- Strider Meat (5)
-    .mob Foreststrider
-    .itemcount 5469,3 --Strider Meat (3+)
-----XX Start from West Side if 3+
-step
-    #loop
-    .goto 1439/1,-571.03,7195.64,0--c:1439,53.629,26.054
-    .goto 1439/1,-608.70,7002.59,0--c:1439,54.204,30.475
-    .goto 1439/1,-318.60,7008.01,0--c:1439,49.775,30.351
-    .goto 1439/1,-260.89,7175.56,0--c:1439,48.894,26.514
-    .goto 1439/1,-203.77,7145.64,60,0--c:1439,48.022,27.199
-    .goto 1439/1,-260.89,7175.56,60,0--c:1439,48.894,26.514
-    .goto 1439/1,-304.38,7194.20,60,0--c:1439,49.558,26.087
-    .goto 1439/1,-326.91,7132.02,60,0--c:1439,49.902,27.511
-    .goto 1439/1,-318.66,7093.51,60,0--c:1439,49.776,28.393
-    .goto 1439/1,-318.60,7008.01,60,0--c:1439,49.775,30.351
-    .goto 1439/1,-386.91,7002.11,60,0--c:1439,50.818,30.486
-    .goto 1439/1,-378.46,6935.96,60,0--c:1439,50.689,32.001
-    .goto 1439/1,-416.32,6922.07,60,0--c:1439,51.267,32.319
-    .goto 1439/1,-608.70,7002.59,60,0--c:1439,54.204,30.475
-    .goto 1439/1,-588.72,7082.81,60,0--c:1439,53.899,28.638
-    .goto 1439/1,-533.04,7111.41,60,0--c:1439,53.049,27.983
-    .goto 1439/1,-514.38,7184.38,60,0--c:1439,52.764,26.312
-    .goto 1439/1,-571.03,7195.64,60,0--c:1439,53.629,26.054
-    >>Убейте Лесной долгоног. Соберите с них Мясо долгонога
-    .collect 5469,5,2178,1 -- Strider Meat (5)
-    .mob Foreststrider
-step
-    #optional
-    .goto 1439/1,-417.70,7261.14--c:1439,51.288,24.554
-    >>Нажмите на Жужжалка 323 на земле
-    .turnin 1002 >> Сдайте задание «Жужжалка 323»
-    .accept 1003 >> Возьмите задание «Жужжалка 525»
-    .isQuestComplete 1002
-    .subzoneskip 456,1 --Only turnin if you're nearby (Cliffspring River)
-step
-    #optional
-    #completewith next
-    #label CliffCave
-    .goto 1439/1,-656.51,6904.52,20,0--c:1439,54.934,32.721
-    .goto 1439/1,-667.91,6866.13,40 >> Идите к пещере у реки Скалистой--c:1439,55.108,33.600
-step << Druid
-    .goto 1439/1,-660.18,6874.43
-    >>|cRXP_WARN_Используйте|r |T134776:0|tПустая колба для воды из Скалистого водопада |cRXP_WARN_в воде у входа в пещеру реки Скалистой|r
-    .complete 6122,1 --Filled Cliffspring Falls Sampler (1)
-    .isOnQuest 6122
-step
-    #label CaveMushrooms
-    .goto 1439/1,-690.31,6751.29,12,0
-    .goto 1439/1,-706.68,6748.23,12,0
-    .goto 1439/1,-719.13,6787.530,12,0
-    >>Соберите Ножка струпника и Мертвянка с земли
-    >>|cRXP_WARN_Оставайтесь на верхнем уровне. Если в конце верхней части нет Мертвянка, спуститесь и возьмите его в южной комнате внизу|r
-    >>|cRXP_WARN_Осторожно: Скользящий по волнам из клана Гремучей Чешуи применяют|r |T135836:0|tВодомет |cRXP_WARN_(мгновенно на расстоянии: наносит урон ближайшим врагам и отбрасывает их) — следите, чтобы вас не сбросили с верхнего уровня пещеры|r
-    .complete 947,1 --Scaber Stalk (5)
-    .goto 1439/1,-663.45,6877.49,8,0
-    .goto 1439/1,-679.17,6848.67,8,0
-    .goto 1439/1,-666.73,6819.41,8,0
-    .goto 1439/1,-680.48,6779.67,8,0
-    .goto 1439/1,-663.45,6877.49,8,0
-    .goto 1439/1,-679.17,6848.67,8,0
-    .goto 1439/1,-666.73,6819.41,8,0
-    .goto 1439/1,-680.48,6779.67,8,0
-    .goto 1439/1,-663.45,6877.49
-    .complete 947,2 --Death Cap (1)
-    .goto 1439/1,-685.72,6746.49
--- step << NightElf !Druid
---     #softcore
---     #optional
---     #completewith CavetoAuber
---     .deathskip >> Умрите и воскресните у Целитель душ
---     .target Spirit Healer
-step << skip --logout skip
-    #optional
-    #label MushroomLS
-    #completewith CavetoAuber
-    .goto 1439/1,-658.48,6825.26--c:1439,54.964,34.536
-    .goto 1439/1,209.99,6739.19,20 >>|cRXP_WARN_Запрыгните на камень на верхнем уровне пещеры. Двигайте персонажа, пока он не будет выглядеть парящим, затем выполните выход из игры и вход обратно|r--c:1439,41.705,36.507
-step
-    #completewith CavetoAuber
-    >>Убейте Птенец лесного долгонога. Соберите с них Мясо долгонога
-    >>|cRXP_WARN_Осторожно: они могут применить|r |T132307:0|tБегство |cRXP_WARN_при здоровье <30%|r
-    .collect 5469,5,2178,1 --Strider Meat (5)
-    .mob Foreststrider Fledgling
-    .isQuestAvailable 2178
-step
-    #requires MushroomLS
-    #completewith CavetoAuber
-    >>Убейте Малорослый лунопард и Лунопард. Соберите с них Клык лунопарда
-    .complete 1002,1 -- Moonstalker Fang (6)
-    .mob Moonstalker Runt
-    .mob Moonstalker
-    .isOnQuest 1002
-step
-    #optional
-    #label CavetoAuber
-    #completewith CliffspringEnd
-    .subzone 442 >> Идите в Аубердин
-step
-    #label CliffspringEnd
-    .goto 1439/1,492.36,6581.08--c:1439,37.394,40.128
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тандрис Ветропряд
-    .turnin 4762 >> Сдайте задание «Река Скалистая»
-    .accept 4763 >> Возьмите задание «Порабощенные фурболги Чернолесья»
-    .target Thundris Windweaver
-step
-    .goto 1439/1,472.32,6556.100
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Аландариан Песня Ночи
-    .accept 2178 >> Возьмите задание «Спокойная жизнь долгоногов»
-    .turnin 2178 >> Сдайте задание «Спокойная жизнь долгоногов»
-    .target Alanndarian Nightsong
-    .skill cooking,<10,1 -- step only displays if skill is 10 or higher
-    .itemcount 5469,5 -- strider meat (5)
-step << Druid
-    #optional
-    .isOnQuest 6122
-    .goto 1439/1,472.32,6556.100
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Аландариан Песня Ночи
-    .turnin 6122 >> Сдайте задание «Основной источник»
-    .accept 6123 >> Возьмите задание «Сбор лекарственных ингредиентов»
-    .target Alanndarian Nightsong
-step << Druid
-    #optional
-    .isQuestTurnedIn 6123
-    .goto 1439/1,472.32,6556.100
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Аландариан Песня Ночи
-    .accept 6123 >> Возьмите задание «Сбор лекарственных ингредиентов»
-    .target Alanndarian Nightsong
-step << !NightElf
-    #optional
-    .goto 1439/1,489.41,6506.36--c:1439,37.439,41.839
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Археолог Холли
-    .accept 729 >> Возьмите задание «Рассеянный геолог»
-    .target Archaeologist Hollee
-    .isQuestComplete 2138
-step
-    .goto 1439/1,445.66,6535.79--c:1439,38.107,41.165
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Горбольд Сталерук
-    .turnin 982 >> Сдайте задание «Безбрежное море, глубокий океан»
-    .target Gorbold Steelhand
-step << !NightElf
-    .goto 1439/1,489.41,6506.36--c:1439,37.439,41.839
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Археолог Холли
-    .accept 729 >> Возьмите задание «Рассеянный геолог»
-    .target Archaeologist Hollee
-step
-    .goto 1439/1,397.45,6437.50--c:1439,38.843,43.416
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тарнариун Исцелитель Деревьев
-    .turnin 2138 >> Сдайте задание «Избавление от заразы»
-    .accept 2139 >> Возьмите задание «Надежда Тарнариуна»
-    .target Tharnariun Treetender
-    .isQuestComplete 2138
-step
-    .goto 1439/1,397.45,6437.50--c:1439,38.843,43.416
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тарнариун Исцелитель Деревьев
-    .accept 2139 >> Возьмите задание «Надежда Тарнариуна»
-    .target Tharnariun Treetender
-    .isQuestTurnedIn 2138
-step
-    .goto 1439/1,472.32,6438.64
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Часовой Глинда Нал'Шия
-    >>|cRXP_WARN_Выберите|r |T135641:0|tКриволесский кинжал |cRXP_WARN_: постарайтесь сохранить|r |T135641:0|tКинжал |cRXP_WARN_для задания|r |T132290:0|tЯды |cRXP_WARN_позже|r << Rogue
-    .turnin 4813 >> Сдайте задание «Скрытые фрагменты»
-    .target Sentinel Glynda Nal'Shea
-step
-    .goto 1439/1,467.08,6409.38
-    >>|cRXP_WARN_Используйте|r |T133748:0|tПустая чаша Очищения |cRXP_WARN_у лунного колодца в Аубердине|r
-    .collect 12347,1,4763,1 --Filled Cleansing Bowl (1)
-    .use 12346
-    .isOnQuest 4763
-step
-    .goto 1439/1,497.08,6427.72--c:1439,37.322,43.640
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Баритас Лунный Сумрак
-    .turnin 947 >> Сдайте задание «Грибы из пещеры»
-    .accept 948 >> Возьмите задание «Ону»
-    .target Barithras Moonshade
-step
-    .goto 1439/1,504.41,6402.39
-    >>Нажмите на |cRXP_PICK_Объявление о розыске|r
-    .accept 4740 >> Возьмите задание «РАЗЫСКИВАЕТСЯ: Глубомрак!»
--- step << NightElf !Druid
---     .goto 1439,36.767,44.285
---     #optional
---     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Лайрд
---     .accept 6343 >> Возьмите задание «Возвращение к Нессе»
---     .isQuestAvailable 6343
---     .target Laird
-step
-    #optional
-    .goto 1439/1,577.38,6371.35
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Груббер Блумп
-    .turnin 1138 >> Сдайте задание «Дары моря»
-    .target Gubber Blump
-    .isQuestComplete 1138
-step
-    #optional
-    .goto 1439/1,537.75,6363.01,8,0--c:1439,36.701,45.122
-    .goto 1439/1,542.99,6342.31--c:1439,36.621,45.596
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гвеннид Блай'Леггонд
-    .turnin 4723 >> Сдайте задание «Выброшенное на берег морское существо»
-    .turnin 4725 >> Сдайте задание «Выброшенная на берег морская черепаха»
-    .target Gwennyth Bly'Leggonde
-    .isOnQuest 4723
-step
-    #optional
-    #label End
-    .goto 1439/1,537.75,6363.01,8,0--c:1439,36.701,45.122
-    .goto 1439/1,542.99,6342.31--c:1439,36.621,45.596
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гвеннид Блай'Леггонд
-    .turnin 4725 >> Сдайте задание «Выброшенная на берег морская черепаха»
-    .target Gwennyth Bly'Leggonde
-
-
-----Start of Druid Quest section----
-
-
-step << Druid
-    #optional
-    .goto 1439/1,328.28,5942.80,0--c:1439,39.899,54.745
-    .goto 1439/1,309.81,5878.00,0--c:1439,40.181,56.229
-    .goto 1439/1,369.68,6014.98,50,0--c:1439,39.267,53.092
-    .goto 1439/1,337.78,5999.61,50,0--c:1439,39.754,53.444
-    .goto 1439/1,306.34,5961.14,50,0--c:1439,40.234,54.325
-    .goto 1439/1,328.28,5942.80,50,0--c:1439,39.899,54.745
-    .goto 1439/1,309.81,5878.00,50,0--c:1439,40.181,56.229
-    .goto 1439/1,361.75,5858.70,50,0--c:1439,39.388,56.671
-    .goto 1439/1,374.66,5871.32,50,0--c:1439,39.191,56.382
-    .goto 1439/1,324.48,5918.57,50,0--c:1439,39.957,55.300
-    .goto 1439/1,365.42,5971.88,50,0--c:1439,39.332,54.079
-    .xp 16 >> Гриндите до 16-го уровня
-    .mob Blackwood Pathfinder
-    .mob Blackwood Windtalker
-step << Druid
-    #optional
-    #completewith DruidLesson
-    .goto 1439/1,561.66,6343.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Телдира Лунное Перо
-    .fly Teldrassil >> Летите в Тельдрассил
-    .target Caylais Moonfeather
-step << NightElf Druid
-    #optional
-    .goto 1438/1,950.52,8694.07
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Несса Песня Теней
-    .turnin 6343 >> Сдайте задание «Возвращение к Нессе»
-    .target Nessa Shadowsong
-step << Druid
-    #optional
-    #label DruidLesson
-    #completewith next
-    .goto 1438/1,965.80,8780.95
-    .zone Darnassus >> Войдите в фиолетовый портал в Дарнассус
-step << Druid
-    .goto 1457/1,2563.98,10179.00
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Матренгил Медвежья Лапа
-    .accept 26 >> Возьмите задание «Необходимый урок»
-    .trainer >> Изучите заклинания своего класса
-    .target Mathrengyl Bearwalker
-step << Druid
-    #optional
-    #completewith next
-    .abandon 729 >> Откажитесь от задания «Рассеянный геолог»
-step << NightElf Druid
-    .goto 1438/1,2607.86,9641.94
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Главный археолог Седоус
-    .accept 730 >> Возьмите задание «Неприятности на Темных берегах?»
-    .target Chief Archaeologist Greywhisker
-step << Druid
-    #optional
-	#completewith TotL
-	.cast 18960 >> Примените «Телепорт: Лунная поляна»
-	.zoneskip Moonglade
-step << Druid
-    .goto 1450/1,-2676.22,8019.01
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Дендрит Блеск Звезд
-    .turnin 26 >> Сдайте задание «Необходимый урок»
-    .accept 29 >> Возьмите задание «Испытание озера»
-    .target Dendrite Starblaze
-step << Druid
-    .goto 1450/1,-2595.43,7697.24
-    >>Проплывите в озеро Элуне'Ара
-    >>Откройте Ящик с блеснами. Заберите оттуда |T134125:0|tБезделушка из святилища
-    >>|cRXP_WARN_Оно может появляться в разных местах под водой|r
-    .collect 15877,1,29,1 -- Shrine Bauble (1)
-step << Druid
-    #optional
-    #completewith next
-    .cast 18960 >> Примените «Телепорт: Лунная поляна»
-    .itemcount 15877,1 -- Shrine Bauble (1)
-step << Druid
-    .goto 1450/1,-2212.85,7854.68
-    >>|cRXP_WARN_Используйте|r |T134125:0|tБезделушка из святилища |cRXP_WARN_у дерева святилища Ремула|r
-    .complete 29,1 --Complete the Trial of the Lake.
-    .use 15877
-step << Druid
-    #label TotL
-    .goto 1450/1,-2224.18,7874.23
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Таджарри
-    .turnin 29 >> Сдайте задание «Испытание озера»
-    .accept 272 >> Возьмите задание «Испытание Морского Льва»
-    .target Tajarri
-step << Druid
-    #optional
-    .hs >> Камень возвращения: Тёмные берега
-    .zoneskip Darkshore
-
-
-----End of Druid Quest section----
 
 
 ]])
@@ -8037,6 +7475,10 @@ RXPGuides.RegisterGuide([[
 --#groupid RXP-SRGCE-A1
 #name 15-16 Loch Modan
 #displayname 15-16 Лох Модан
+step
+    #completewith next
+    +|cRXP_WARN_Этот раздел нужен, чтобы добрать опыт и вернуться к Темным берегам позже|r
+    >>Вас проведут через задания Лок Модана. |cRXP_WARN_Как вариант, можно пройти подземелье «Чертоги танов» и пропустить часть в Лок Модане|r
 step
     #label SWBoat
     .goto 1439/1,929.100,6543.600
@@ -8080,11 +7522,19 @@ step << Priest
     .trainer >> Изучите заклинания своего класса
     .target Brother Joshua
 step
+    #optional
+    .isOnQuest 97914
     .goto 1453/0,719.67,-8550.30
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Барос Алекстон
     .turnin -97914 >> Сдайте задание «Новые горизонты»
     .accept 97926 >> Возьмите задание «Своими силами»
---    .accept 399 >> Возьмите задание «Скромные дары прошлого»
+    .target Baros Alexston
+step
+    #optional
+    .isQuestTurnedIn 97914
+    .goto 1453/0,719.67,-8550.30
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Барос Алекстон
+    .accept 97926 >> Возьмите задание «Своими силами»
     .target Baros Alexston
 step << Rogue/Warrior/Hunter
     .goto 1453/0,613.12,-8795.96
@@ -8124,6 +7574,11 @@ step << Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Каррина Мекенда
     .trainer >> Изучите заклинания своего питомца
     .target Karrina Mekenda
+step
+    .goto StormwindClassic,51.757,12.091
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гриманд Элмор
+    .accept 353 >>Возьмите задание «Посылка для Грозовой Вершины»
+    .target Grimand Elmore
 step
     #label DeeprunEnter
     #completewith next
@@ -8166,7 +7621,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Грит Турден
     .fp Ironforge >> Получите маршрут полёта в Стальгорне
     .target Gryth Thurden
-step Warrior
+step << Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Бильбан Болтокрут
     .goto 1455/0,-1234.65,-5035.67
     .trainer >> Изучите заклинания своего класса
@@ -8368,6 +7823,7 @@ step
     .goto 1432/0,-2676.82,-4825.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Горный пехотинец Грозовая Вершина в бункере
     .turnin 1339 >> Сдайте задание «Задание Грозовой Вершины»
+    .turnin 353 >>Сдайте задание «Посылка для Грозовой Вершины»
     .accept 307 >> Возьмите задание «Грязные лапы»
     .target Mountaineer Stormpike
 step
@@ -8888,6 +8344,612 @@ RXPGuides.RegisterGuide([[
 -- step << NightElf !Druid
 --     #label start
 --     .hs >> Камень возвращения в Аубердин
+step << NightElf
+    .goto 1439/1,577.38,6371.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Груббер Блумп
+    .accept 1138 >>Возьмите задание «Дары моря»
+    .target Gubber Blump
+step
+    #optional
+    #completewith next
+    +|cRXP_WARN_Нажмите Escape, затем перейдите в -> Настройки -> Управление|r
+    >>|cRXP_WARN_Включите «Клавиша взаимодействия» и назначьте клавишу на опцию «Взаимодействовать с целью»|r
+step
+    .goto 1439/1,438.72,7077.74--c:1439,38.213,28.754
+--  .goto 1439,38.234,28.796
+    >>|cRXP_WARN_==СЛЕДИТЕ ЗА ШКАЛОЙ ДЫХАНИЯ==|r
+    >>|cRXP_WARN_Проплывите под водой к внешней стороне кормы корабля|r
+    >>|cRXP_WARN_В месте со стрелкой нажмите клавишу «Взаимодействие с целью», чтобы обыскать Денежный ящик Серебряной Зари снаружи корабля|r
+    >>|cRXP_WARN_Если не хотите этого делать, проплывите под водой на нижнюю палубу корабля и обыщите Денежный ящик Серебряной Зари внутри|r
+    .complete 982,1 --Silver Dawning's Lockbox (1)
+    .isOnQuest 982
+step
+    #label MistVeil
+    .goto 1439/1,349.11,7133.07--c:1439,39.581,27.487
+--  .goto 1439,39.629,27.462
+    >>|cRXP_WARN_==СЛЕДИТЕ ЗА ШКАЛОЙ ДЫХАНИЯ==|r
+    >>|cRXP_WARN_Проплывите под водой к внешней стороне кормы корабля|r
+    >>|cRXP_WARN_В месте со стрелкой нажмите клавишу «Взаимодействие с целью», чтобы обыскать Денежный ящик Туманной Пелены снаружи корабля|r
+    >>|cRXP_WARN_Если не хотите этого делать, проплывите под водой на нижнюю палубу корабля и обыщите Денежный ящик Туманной Пелены внутри|r
+    .complete 982,2 --Mist Veil Lockbox (1)
+    .isOnQuest 982
+step
+    #optional
+    .goto 1439/1,197.15,6964.86--c:1439,41.901,31.339
+    >>Нажмите на Выброшенная на берег морская тварь
+    .accept 4723 >>Возьмите задание «Останки морской твари»
+    .isOnQuest 982
+
+
+----End of NE >1.49x catchup (everyone 1x) Final boat section----
+
+
+step
+    #optional
+    #completewith BoatSeaCreature
+    .goto 1439/1,47.22,6861.90,0--c:1439,44.190,33.697
+    >>Убейте Малорослый лунопард и Лунопард. Соберите с них Клык лунопарда
+    .complete 1002,1 -- Moonstalker Fang (6)
+    .mob Moonstalker Runt
+    .mob Moonstalker
+    .isOnQuest 1002
+step
+    #optional
+    #completewith BoatSeaCreature
+    .goto 1439/1,91.83,6883.29,0--c:1439,43.509,33.207
+    >>Убейте Птенец лесного долгонога. Соберите с них Мясо долгонога
+    >>|cRXP_WARN_Осторожно: они могут применить|r |T132307:0|tБегство |cRXP_WARN_при здоровье <30%|r
+    .collect 5469,5,2178,1 --Strider Meat (5)
+    .mob Foreststrider Fledgling
+step
+    #optional
+    #completewith BoatSeaCreature
+    >>Убейте Лунный совух. Собирайте с них |T132832:0|tНебольшое яйцо
+    >>|cRXP_WARN_Это понадобится позже для прокачки|r |T133971:0|tКулинария |cRXP_WARN_до 50|r
+    >>|cRXP_WARN_Не отклоняйтесь от маршрута ради этого сейчас. Просто не забывайте сохранять яйца и прикидывайте, сколько повышений навыка нужно до 50 кулинарии|r
+    .collect 6889,50,90,1,0x20,cooking --Small Egg (10-49)
+    .mob Young Moonkin
+    .mob Raging Moonkin
+    .mob Moonkin Oracle
+    .mob Moonkin
+    .subzoneskip 446 --BashalAran
+    .subzoneskip 452 --Mists Edge
+--   .skill cooking,<10,1
+    .skill cooking,50,1 --XX Shows if cooking skill is between 10-50
+step
+    .goto 1439/1,-157.40,6207.81--c:1439,47.314,48.676
+    >>Нажмите на Таинственный красный кристалл
+    >>|cRXP_WARN_Осторожно с 2 группами по 2 Гневный лунный совух к западу от Таинственный красный кристалл: ближайшие друг к другу пары связаны поводком|r
+    .turnin 4812 >>Сдайте задание «Пока струится вода...»
+    .accept 4813 >>Возьмите задание «Скрытые фрагменты»
+step
+    #label BashalEnd
+    .goto 1439/1,48.66,6748.71--c:1439,44.168,36.289
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Астерион
+    .turnin 957 >>Сдайте задание «Башал'Аран»
+    .isOnQuest 957
+    .target Asterion
+step
+    #optional
+    #completewith CrabTurtle
+    >>Убейте Бешеный колючешерстный медведь
+    >>|cRXP_WARN_Осторожно: они применяют|r |T135914:0|tБешенство |cRXP_WARN_, если не убить их достаточно быстро (мгновенный ближний бой: снижает ВСЁ восстановление здоровья на 50% на 10 минут)|r
+    .complete 2138,1 -- Rabid Thistle Bear slain (20)
+    .mob Rabid Thistle Bear
+step
+    #label BoatSeaCreature
+    .goto 1439/1,197.15,6964.86--c:1439,41.901,31.339
+    >>Нажмите на Выброшенная на берег морская тварь
+    .accept 4723 >>Возьмите задание «Останки морской твари»
+step
+    #optional
+    #completewith CrabTurtle
+    >>Убейте Птенец лесного долгонога и Лесной долгоног. Соберите с них Мясо долгонога
+    >>|cRXP_WARN_Осторожно:|r Птенец лесного долгохода |T132307:0|tБегство |cRXP_WARN_при здоровье <30%|r
+    .collect 5469,5,2178,1 -- Strider Meat (5)
+    .mob Foreststrider Fledgling
+    .mob Foreststrider
+step
+    #optional
+    #completewith CrabTurtle
+    >>Убейте Малорослый лунопард и Лунопард. Соберите с них Клык лунопарда
+    .complete 1002,1 -- Moonstalker Fang (6)
+    .mob Moonstalker Runt
+    .mob Moonstalker
+    .isOnQuest 1002
+step
+    #label CrabTurtle
+    .goto 1439/1,47.88,7433.800
+    >>Нажмите на Выброшенная на берег морская черепаха
+    .accept 4725 >>Возьмите задание «Останки морской черепахи»
+step
+    #optional
+    #completewith next
+    .goto 1439/1,-6.10,7401.31,0--c:1439,45.004,21.344
+    .goto 1439/1,-203.18,7398.47,0--c:1439,48.013,21.409
+    .goto 1439/1,-312.37,7352.23,0--c:1439,49.680,22.468
+    .goto 1439/1,-6.10,7401.31,70,0--c:1439,45.004,21.344
+    .goto 1439/1,-36.49,7445.33,70,0--c:1439,45.468,20.336
+    .goto 1439/1,-160.15,7435.59,70,0--c:1439,47.356,20.559
+    .goto 1439/1,-203.18,7398.47,70,0--c:1439,48.013,21.409
+    .goto 1439/1,-242.42,7427.47,70,0--c:1439,48.612,20.745
+    .goto 1439/1,-312.37,7352.23,70,0--c:1439,49.680,22.468
+    .goto 1439/1,-288.33,7273.50,70,0--c:1439,49.313,24.271
+    >>Убейте Рифовый краб. Соберите с них Кусочки отличного крабьего мяса
+    >>|cRXP_WARN_Подумайте о пропуске части Рифовый краб 17-го уровня, если выпадет достойная добыча.|r |cRXP_WARN_Это задание не обязательно выполнять сейчас|r
+    >>|cRXP_WARN_Осторожно: они могут применить|r |T132155:0|tРазрыв мышц |cRXP_WARN_— мгновенную атаку на 30–55 ед. урона|r
+    .complete 1138,1 --Fine Crab Chunks (6)
+    .mob Reef Crawler
+step
+    .goto 1439/1,-386.39,7219.830
+    >>|cRXP_WARN_Используйте|r |T134865:0|tПустая пробирка |cRXP_WARN_у основания реки Скалистой|r
+    .complete 4762,1 --Cliffspring River Sample (1)
+    .use 12350
+step
+    #optional
+    #completewith next
+    .goto 1439/1,-406.56,7299.74,20,0--c:1439,51.118,23.670
+    .goto 1439/1,-417.70,7261.14,12 >>Поднимитесь по пандусу к Жужжалка 323--c:1439,51.288,24.554
+    .isQuestComplete 1002
+step
+    #optional
+    .goto 1439/1,-417.70,7261.14--c:1439,51.288,24.554
+    >>Нажмите на Жужжалка 323 на земле
+    .turnin 1002 >>Сдайте задание «Жужжалка 323»
+    .accept 1003 >>Возьмите задание «Жужжалка 525»
+    .isQuestComplete 1002
+step
+    .goto 1439/1,-417.70,7261.14--c:1439,51.288,24.554
+    >>Нажмите на Жужжалка 323 на земле
+    .accept 1003 >>Возьмите задание «Жужжалка 525»
+    .isQuestTurnedIn 1002
+
+
+----Start of Hunter/Druid 1x early Althalaxx section (for money+xp)----
+
+
+step << Hunter/Druid
+    #optional
+    #completewith Tower1
+    >>Убейте Бешеный колючешерстный медведь
+    >>|cRXP_WARN_Осторожно: они применяют|r |T135914:0|tБешенство |cRXP_WARN_, если не убить их достаточно быстро (мгновенный ближний бой: снижает ВСЁ восстановление здоровья на 50% на 10 минут)|r
+    .complete 2138,1 -- Rabid Thistle Bear slain (20)
+    .mob Rabid Thistle Bear
+step << Hunter/Druid
+    #optional
+    #completewith Tower1
+    >>Убейте Лесной долгоног. Соберите с них Мясо долгонога
+    .collect 5469,5,2178,1 -- Strider Meat (5)
+    .mob Foreststrider
+step << Hunter/Druid
+    #optional
+    #completewith Tower1
+    >>Убейте Лунопард. Соберите с них Клык лунопарда
+    .complete 1002,1 -- Moonstalker Fang (6)
+    .mob Moonstalker
+    .isOnQuest 1002
+step << Hunter
+    .goto 1439/1,-537.23,7543.01--c:1439,53.113,18.099
+    >>Нажмите на Выброшенная на берег морская черепаха
+    .accept 4727 >>Возьмите задание «Останки морской черепахи»
+step << Hunter/Druid
+    #optional
+    #completewith Tower1
+    .goto 1439/1,-406.56,7299.74,20,0--c:1439,51.118,23.670
+    .goto 1439/1,-430.93,7269.26,30,0--c:1439,51.490,24.368
+    .goto 1439/1,-659.06,7246.69,15 >>Направляйтесь к Балтул Удар Тени--c:1439,54.973,24.885
+    .isQuestAvailable 1002 << !NightElf/Hunter
+step << Hunter/Druid
+    #label Tower1
+    .goto 1439/1,-659.06,7246.69--c:1439,54.973,24.885
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Балтул Удар Тени
+    .turnin 965 >>Сдайте задание «Башня Алталакса»
+    .accept 966 >>Возьмите задание «Башня Алталакса»
+    .target Balthule Shadowstrike
+step << Hunter/Druid
+    #loop
+    .goto 1439/1,-675.96,7175.82,0--c:1439,55.231,26.508
+    .goto 1439/1,-739.04,7151.23,0--c:1439,56.194,27.071
+    .goto 1439/1,-729.41,7172.41,0--c:1439,56.047,26.586
+    .goto 1439/1,-675.96,7175.82,50,0--c:1439,55.231,26.508
+    .goto 1439/1,-685.00,7153.24,50,0--c:1439,55.369,27.025
+    .goto 1439/1,-710.81,7167.65,50,0--c:1439,55.763,26.695
+    .goto 1439/1,-714.22,7155.56,50,0--c:1439,55.815,26.972
+    .goto 1439/1,-739.04,7151.23,50,0--c:1439,56.194,27.071
+    .goto 1439/1,-778.08,7127.22,50,0--c:1439,56.790,27.621
+    .goto 1439/1,-810.04,7184.42,50,0--c:1439,57.278,26.311
+    .goto 1439/1,-794.85,7187.78,50,0--c:1439,57.046,26.234
+    .goto 1439/1,-761.97,7171.89,50,0--c:1439,56.544,26.598
+    .goto 1439/1,-729.41,7172.41,50,0--c:1439,56.047,26.586
+    .goto 1439/1,-709.50,7201.71,50,0--c:1439,55.743,25.915
+    >>Убейте Фанатик из клана Темной Нити. Соберите с них Истрепанный пергамент
+    .complete 966,1 --Worn Parchment (4)
+    .mob Dark Strand Fanatic
+step << Hunter/Druid
+    .goto 1439/1,-659.06,7246.69--c:1439,54.973,24.885
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Балтул Удар Тени
+    .turnin 966 >>Сдайте задание «Башня Алталакса»
+    .accept 967 >>Возьмите задание «Башня Алталакса»
+    .target Balthule Shadowstrike
+step << Hunter/Druid
+    #loop
+    .goto 1439/1,-571.03,7195.64,0--c:1439,53.629,26.054
+    .goto 1439/1,-608.70,7002.59,0--c:1439,54.204,30.475
+    .goto 1439/1,-318.60,7008.01,0--c:1439,49.775,30.351
+    .goto 1439/1,-260.89,7175.56,0--c:1439,48.894,26.514
+    .goto 1439/1,-571.03,7195.64,60,0--c:1439,53.629,26.054
+    .goto 1439/1,-514.38,7184.38,60,0--c:1439,52.764,26.312
+    .goto 1439/1,-533.04,7111.41,60,0--c:1439,53.049,27.983
+    .goto 1439/1,-588.72,7082.81,60,0--c:1439,53.899,28.638
+    .goto 1439/1,-608.70,7002.59,60,0--c:1439,54.204,30.475
+    .goto 1439/1,-416.32,6922.07,60,0--c:1439,51.267,32.319
+    .goto 1439/1,-378.46,6935.96,60,0--c:1439,50.689,32.001
+    .goto 1439/1,-386.91,7002.11,60,0--c:1439,50.818,30.486
+    .goto 1439/1,-318.60,7008.01,60,0--c:1439,49.775,30.351
+    .goto 1439/1,-318.66,7093.51,60,0--c:1439,49.776,28.393
+    .goto 1439/1,-326.91,7132.02,60,0--c:1439,49.902,27.511
+    .goto 1439/1,-304.38,7194.20,60,0--c:1439,49.558,26.087
+    .goto 1439/1,-260.89,7175.56,60,0--c:1439,48.894,26.514
+    .goto 1439/1,-203.77,7145.64,60,0--c:1439,48.022,27.199
+    >>Убейте Лесной долгоног. Соберите с них Мясо долгонога
+    .collect 5469,5,2178,1 -- Strider Meat (5)
+    .mob Foreststrider
+
+----End of Hunter/Druid 1x and SoD Warrior early Althalaxx section (for money+xp)----
+
+step
+    #optional
+    #completewith CliffCave
+    >>Убейте Бешеный колючешерстный медведь
+    >>|cRXP_WARN_Осторожно: они применяют|r |T135914:0|tБешенство |cRXP_WARN_, если не убить их достаточно быстро (мгновенный ближний бой: снижает ВСЁ восстановление здоровья на 50% на 10 минут)|r
+    .complete 2138,1 -- Rabid Thistle Bear slain (20)
+    .mob Rabid Thistle Bear
+step
+    #optional
+    #completewith CliffCave
+    >>Убейте Лунопард. Соберите с них Клык лунопарда
+    .complete 1002,1 -- Moonstalker Fang (6)
+    .mob Moonstalker
+    .isOnQuest 1002
+step
+    #optional
+    #loop
+    .goto 1439/1,-571.03,7195.64,0--c:1439,53.629,26.054
+    .goto 1439/1,-608.70,7002.59,0--c:1439,54.204,30.475
+    .goto 1439/1,-318.60,7008.01,0--c:1439,49.775,30.351
+    .goto 1439/1,-260.89,7175.56,0--c:1439,48.894,26.514
+    .goto 1439/1,-571.03,7195.64,60,0--c:1439,53.629,26.054
+    .goto 1439/1,-514.38,7184.38,60,0--c:1439,52.764,26.312
+    .goto 1439/1,-533.04,7111.41,60,0--c:1439,53.049,27.983
+    .goto 1439/1,-588.72,7082.81,60,0--c:1439,53.899,28.638
+    .goto 1439/1,-608.70,7002.59,60,0--c:1439,54.204,30.475
+    .goto 1439/1,-416.32,6922.07,60,0--c:1439,51.267,32.319
+    .goto 1439/1,-378.46,6935.96,60,0--c:1439,50.689,32.001
+    .goto 1439/1,-386.91,7002.11,60,0--c:1439,50.818,30.486
+    .goto 1439/1,-318.60,7008.01,60,0--c:1439,49.775,30.351
+    .goto 1439/1,-318.66,7093.51,60,0--c:1439,49.776,28.393
+    .goto 1439/1,-326.91,7132.02,60,0--c:1439,49.902,27.511
+    .goto 1439/1,-304.38,7194.20,60,0--c:1439,49.558,26.087
+    .goto 1439/1,-260.89,7175.56,60,0--c:1439,48.894,26.514
+    .goto 1439/1,-203.77,7145.64,60,0--c:1439,48.022,27.199
+    >>Убейте Лесной долгоног. Соберите с них Мясо долгонога
+    .collect 5469,5,2178,1 -- Strider Meat (5)
+    .mob Foreststrider
+    .itemcount 5469,3 --Strider Meat (3+)
+----XX Start from West Side if 3+
+step
+    #loop
+    .goto 1439/1,-571.03,7195.64,0--c:1439,53.629,26.054
+    .goto 1439/1,-608.70,7002.59,0--c:1439,54.204,30.475
+    .goto 1439/1,-318.60,7008.01,0--c:1439,49.775,30.351
+    .goto 1439/1,-260.89,7175.56,0--c:1439,48.894,26.514
+    .goto 1439/1,-203.77,7145.64,60,0--c:1439,48.022,27.199
+    .goto 1439/1,-260.89,7175.56,60,0--c:1439,48.894,26.514
+    .goto 1439/1,-304.38,7194.20,60,0--c:1439,49.558,26.087
+    .goto 1439/1,-326.91,7132.02,60,0--c:1439,49.902,27.511
+    .goto 1439/1,-318.66,7093.51,60,0--c:1439,49.776,28.393
+    .goto 1439/1,-318.60,7008.01,60,0--c:1439,49.775,30.351
+    .goto 1439/1,-386.91,7002.11,60,0--c:1439,50.818,30.486
+    .goto 1439/1,-378.46,6935.96,60,0--c:1439,50.689,32.001
+    .goto 1439/1,-416.32,6922.07,60,0--c:1439,51.267,32.319
+    .goto 1439/1,-608.70,7002.59,60,0--c:1439,54.204,30.475
+    .goto 1439/1,-588.72,7082.81,60,0--c:1439,53.899,28.638
+    .goto 1439/1,-533.04,7111.41,60,0--c:1439,53.049,27.983
+    .goto 1439/1,-514.38,7184.38,60,0--c:1439,52.764,26.312
+    .goto 1439/1,-571.03,7195.64,60,0--c:1439,53.629,26.054
+    >>Убейте Лесной долгоног. Соберите с них Мясо долгонога
+    .collect 5469,5,2178,1 -- Strider Meat (5)
+    .mob Foreststrider
+step
+    #optional
+    .goto 1439/1,-417.70,7261.14--c:1439,51.288,24.554
+    >>Нажмите на Жужжалка 323 на земле
+    .turnin 1002 >>Сдайте задание «Жужжалка 323»
+    .accept 1003 >>Возьмите задание «Жужжалка 525»
+    .isQuestComplete 1002
+    .subzoneskip 456,1 --Only turnin if you're nearby (Cliffspring River)
+step
+    #optional
+    #completewith next
+    #label CliffCave
+    .goto 1439/1,-656.51,6904.52,20,0--c:1439,54.934,32.721
+    .goto 1439/1,-667.91,6866.13,40 >>Идите к пещере у реки Скалистой--c:1439,55.108,33.600
+step << Druid
+    .goto 1439/1,-660.18,6874.43
+    >>|cRXP_WARN_Используйте|r |T134776:0|tПустая колба для воды из Скалистого водопада |cRXP_WARN_в воде у входа в пещеру реки Скалистой|r
+    .complete 6122,1 --Filled Cliffspring Falls Sampler (1)
+    .isOnQuest 6122
+step
+    #label CaveMushrooms
+    .goto 1439/1,-690.31,6751.29,12,0
+    .goto 1439/1,-706.68,6748.23,12,0
+    .goto 1439/1,-719.13,6787.530,12,0
+    >>Соберите Ножка струпника и Мертвянка с земли
+    >>|cRXP_WARN_Оставайтесь на верхнем уровне. Если в конце верхней части нет Мертвянка, спуститесь и возьмите его в южной комнате внизу|r
+    >>|cRXP_WARN_Осторожно: Скользящий по волнам из клана Гремучей Чешуи применяют|r |T135836:0|tВодомет |cRXP_WARN_(мгновенно на расстоянии: наносит урон ближайшим врагам и отбрасывает их) — следите, чтобы вас не сбросили с верхнего уровня пещеры|r
+    .complete 947,1 --Scaber Stalk (5)
+    .goto 1439/1,-663.45,6877.49,8,0
+    .goto 1439/1,-679.17,6848.67,8,0
+    .goto 1439/1,-666.73,6819.41,8,0
+    .goto 1439/1,-680.48,6779.67,8,0
+    .goto 1439/1,-663.45,6877.49,8,0
+    .goto 1439/1,-679.17,6848.67,8,0
+    .goto 1439/1,-666.73,6819.41,8,0
+    .goto 1439/1,-680.48,6779.67,8,0
+    .goto 1439/1,-663.45,6877.49
+    .complete 947,2 --Death Cap (1)
+    .goto 1439/1,-685.72,6746.49
+-- step << NightElf !Druid
+--     #softcore
+--     #optional
+--     #completewith CavetoAuber
+--     .deathskip >> Die and respawn at the |cRXP_FRIENDLY_Spirit Healer|r
+--     .target Spirit Healer
+step << skip --logout skip
+    #optional
+    #label MushroomLS
+    #completewith CavetoAuber
+    .goto 1439/1,-658.48,6825.26--c:1439,54.964,34.536
+    .goto 1439/1,209.99,6739.19,20 >>|cRXP_WARN_Запрыгните на камень на верхнем уровне пещеры. Двигайте персонажа, пока он не будет выглядеть парящим, затем выполните выход из игры и вход обратно|r--c:1439,41.705,36.507
+step
+    #completewith CavetoAuber
+    >>Убейте Птенец лесного долгонога. Соберите с них Мясо долгонога
+    >>|cRXP_WARN_Осторожно: они могут применить|r |T132307:0|tБегство |cRXP_WARN_при здоровье <30%|r
+    .collect 5469,5,2178,1 --Strider Meat (5)
+    .mob Foreststrider Fledgling
+    .isQuestAvailable 2178
+step
+    #requires MushroomLS
+    #completewith CavetoAuber
+    >>Убейте Малорослый лунопард и Лунопард. Соберите с них Клык лунопарда
+    .complete 1002,1 -- Moonstalker Fang (6)
+    .mob Moonstalker Runt
+    .mob Moonstalker
+    .isOnQuest 1002
+step
+    #optional
+    #label CavetoAuber
+    #completewith CliffspringEnd
+    .subzone 442 >>Идите в Аубердин
+step
+    #label CliffspringEnd
+    .goto 1439/1,492.36,6581.08--c:1439,37.394,40.128
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тандрис Ветропряд
+    .turnin 4762 >>Сдайте задание «Река Скалистая»
+    .accept 4763 >>Возьмите задание «Порабощенные фурболги Чернолесья»
+    .target Thundris Windweaver
+step
+    .goto 1439/1,472.32,6556.100
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Аландариан Песня Ночи
+    .accept 2178 >>Возьмите задание «Спокойная жизнь долгоногов»
+    .turnin 2178 >>Сдайте задание «Спокойная жизнь долгоногов»
+    .target Alanndarian Nightsong
+    .skill cooking,<10,1 -- step only displays if skill is 10 or higher
+    .itemcount 5469,5 -- strider meat (5)
+step << Druid
+    #optional
+    .isOnQuest 6122
+    .goto 1439/1,472.32,6556.100
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Аландариан Песня Ночи
+    .turnin 6122 >>Сдайте задание «Основной источник»
+    .accept 6123 >>Возьмите задание «Сбор лекарственных ингредиентов»
+    .target Alanndarian Nightsong
+step << Druid
+    #optional
+    .isQuestTurnedIn 6123
+    .goto 1439/1,472.32,6556.100
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Аландариан Песня Ночи
+    .accept 6123 >>Возьмите задание «Сбор лекарственных ингредиентов»
+    .target Alanndarian Nightsong
+step << !NightElf
+    #optional
+    .goto 1439/1,489.41,6506.36--c:1439,37.439,41.839
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Археолог Холли
+    .accept 729 >>Возьмите задание «Рассеянный геолог»
+    .target Archaeologist Hollee
+    .isQuestComplete 2138
+step
+    .goto 1439/1,445.66,6535.79--c:1439,38.107,41.165
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Горбольд Сталерук
+    .turnin 982 >>Сдайте задание «Безбрежное море, глубокий океан»
+    .target Gorbold Steelhand
+step << !NightElf
+    .goto 1439/1,489.41,6506.36--c:1439,37.439,41.839
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Археолог Холли
+    .accept 729 >>Возьмите задание «Рассеянный геолог»
+    .target Archaeologist Hollee
+step
+    .goto 1439/1,397.45,6437.50--c:1439,38.843,43.416
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тарнариун Исцелитель Деревьев
+    .turnin 2138 >>Сдайте задание «Избавление от заразы»
+    .accept 2139 >>Возьмите задание «Надежда Тарнариуна»
+    .target Tharnariun Treetender
+    .isQuestComplete 2138
+step
+    .goto 1439/1,397.45,6437.50--c:1439,38.843,43.416
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тарнариун Исцелитель Деревьев
+    .accept 2139 >>Возьмите задание «Надежда Тарнариуна»
+    .target Tharnariun Treetender
+    .isQuestTurnedIn 2138
+step
+    .goto 1439/1,472.32,6438.64
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Часовой Глинда Нал'Шия
+    >>|cRXP_WARN_Выберите|r |T135641:0|tКриволесский кинжал |cRXP_WARN_: постарайтесь сохранить|r |T135641:0|tКинжал |cRXP_WARN_для задания|r |T132290:0|tЯды |cRXP_WARN_позже|r << Rogue
+    .turnin 4813 >>Сдайте задание «Скрытые фрагменты»
+    .target Sentinel Glynda Nal'Shea
+step
+    .goto 1439/1,467.08,6409.38
+    >>|cRXP_WARN_Используйте|r |T133748:0|tПустая чаша Очищения |cRXP_WARN_у лунного колодца в Аубердине|r
+    .collect 12347,1,4763,1 --Filled Cleansing Bowl (1)
+    .use 12346
+    .isOnQuest 4763
+step
+    .goto 1439/1,497.08,6427.72--c:1439,37.322,43.640
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Баритас Лунный Сумрак
+    .turnin 947 >>Сдайте задание «Грибы из пещеры»
+    .accept 948 >>Возьмите задание «Ону»
+    .target Barithras Moonshade
+step
+    .goto 1439/1,504.41,6402.39
+    >>Нажмите на |cRXP_PICK_Объявление о розыске|r
+    .accept 4740 >>Возьмите задание «РАЗЫСКИВАЕТСЯ: Глубомрак!»
+-- step << NightElf !Druid
+--     .goto 1439,36.767,44.285
+--     #optional
+--     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Laird|r
+--     .accept 6343 >> Accept Return to Nessa
+--     .isQuestAvailable 6343
+--     .target Laird
+step
+    #optional
+    .goto 1439/1,577.38,6371.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Груббер Блумп
+    .turnin 1138 >>Сдайте задание «Дары моря»
+    .target Gubber Blump
+    .isQuestComplete 1138
+step
+    #optional
+    .goto 1439/1,537.75,6363.01,8,0--c:1439,36.701,45.122
+    .goto 1439/1,542.99,6342.31--c:1439,36.621,45.596
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гвеннид Блай'Леггонд
+    .turnin 4723 >>Сдайте задание «Выброшенное на берег морское существо»
+    .turnin 4725 >>Сдайте задание «Выброшенная на берег морская черепаха»
+    .target Gwennyth Bly'Leggonde
+    .isOnQuest 4723
+step
+    #optional
+    #label End
+    .goto 1439/1,537.75,6363.01,8,0--c:1439,36.701,45.122
+    .goto 1439/1,542.99,6342.31--c:1439,36.621,45.596
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гвеннид Блай'Леггонд
+    .turnin 4725 >>Сдайте задание «Выброшенная на берег морская черепаха»
+    .turnin 4727 >>Сдайте задание «Останки морской черепахи» << Hunter
+    .target Gwennyth Bly'Leggonde
+
+
+----Start of Druid Quest section----
+
+
+step << Druid
+    #optional
+    .goto 1439/1,328.28,5942.80,0--c:1439,39.899,54.745
+    .goto 1439/1,309.81,5878.00,0--c:1439,40.181,56.229
+    .goto 1439/1,369.68,6014.98,50,0--c:1439,39.267,53.092
+    .goto 1439/1,337.78,5999.61,50,0--c:1439,39.754,53.444
+    .goto 1439/1,306.34,5961.14,50,0--c:1439,40.234,54.325
+    .goto 1439/1,328.28,5942.80,50,0--c:1439,39.899,54.745
+    .goto 1439/1,309.81,5878.00,50,0--c:1439,40.181,56.229
+    .goto 1439/1,361.75,5858.70,50,0--c:1439,39.388,56.671
+    .goto 1439/1,374.66,5871.32,50,0--c:1439,39.191,56.382
+    .goto 1439/1,324.48,5918.57,50,0--c:1439,39.957,55.300
+    .goto 1439/1,365.42,5971.88,50,0--c:1439,39.332,54.079
+    .xp 16 >>Гриндите до 16-го уровня
+    .mob Blackwood Pathfinder
+    .mob Blackwood Windtalker
+step << Skyborne Druid
+    .goto 1439/1,766.22,6591.78--c:1439,33.213,39.883
+    .zone Teldrassil >>Сядьте на корабль в Дарнасс
+    .zoneskip Darnassus
+step << Skyborne Druid
+    .goto 1438/1,841.56,8640.79
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Весприст
+    .fp Teldrassil >>Получите маршрут полёта в Телдрассиле
+    .target Vesprystus
+step << NightElf Druid
+    #optional
+    #completewith DruidLesson
+    .goto 1439/1,561.66,6343.27
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Телдира Лунное Перо
+    .fly Teldrassil >>Летите в Тельдрассил
+    .target Caylais Moonfeather
+step << NightElf Druid
+    #optional
+    .goto 1438/1,950.52,8694.07
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Несса Песня Теней
+    .turnin 6343 >>Сдайте задание «Возвращение к Нессе»
+    .target Nessa Shadowsong
+step << Druid
+    #optional
+    #label DruidLesson
+    #completewith next
+    .goto 1438/1,965.80,8780.95
+    .zone Darnassus >>Войдите в фиолетовый портал в Дарнассус
+step << Druid
+    .goto 1457/1,2563.98,10179.00
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Матренгил Медвежья Лапа
+    .accept 26 >>Возьмите задание «Необходимый урок»
+    .trainer >>Изучите заклинания своего класса
+    .target Mathrengyl Bearwalker
+step << Druid
+    #optional
+    #completewith next
+    .abandon 729 >>Откажитесь от задания «Рассеянный геолог»
+step << NightElf Druid
+    .goto 1438/1,2607.86,9641.94
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Главный археолог Седоус
+    .accept 730 >>Возьмите задание «Неприятности на Темных берегах?»
+    .target Chief Archaeologist Greywhisker
+step << Druid
+    #optional
+	#completewith TotL
+	.cast 18960 >>Примените «Телепорт: Лунная поляна»
+	.zoneskip Moonglade
+step << Druid
+    .goto 1450/1,-2676.22,8019.01
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Дендрит Блеск Звезд
+    .turnin 26 >>Сдайте задание «Необходимый урок»
+    .accept 29 >>Возьмите задание «Испытание озера»
+    .target Dendrite Starblaze
+step << Druid
+    .goto 1450/1,-2595.43,7697.24
+    >>Проплывите в озеро Элуне'Ара
+    >>Откройте Ящик с блеснами. Заберите оттуда |T134125:0|tБезделушка из святилища
+    >>|cRXP_WARN_Оно может появляться в разных местах под водой|r
+    .collect 15877,1,29,1 -- Shrine Bauble (1)
+step << Druid
+    #optional
+    #completewith next
+    .cast 18960 >>Примените «Телепорт: Лунная поляна»
+    .itemcount 15877,1 -- Shrine Bauble (1)
+step << Druid
+    .goto 1450/1,-2212.85,7854.68
+    >>|cRXP_WARN_Используйте|r |T134125:0|tБезделушка из святилища |cRXP_WARN_у дерева святилища Ремула|r
+    .complete 29,1 --Complete the Trial of the Lake.
+    .use 15877
+step << Druid
+    #label TotL
+    .goto 1450/1,-2224.18,7874.23
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Таджарри
+    .turnin 29 >>Сдайте задание «Испытание озера»
+    .accept 272 >>Возьмите задание «Испытание Морского Льва»
+    .target Tajarri
+step << Druid
+    #optional
+    .hs >>Камень возвращения: Тёмные берега
+    .zoneskip Darkshore
+
+----End of Druid Quest section----
+
 step
     .goto 1439/1,504.41,6402.39
     >>Нажмите на |cRXP_PICK_Объявление о розыске|r
@@ -9288,6 +9350,7 @@ step
     .turnin 4731 >> Сдайте задание «Выброшенная на берег морская черепаха»
     .turnin 4732 >> Сдайте задание «Останки морской черепахи» << Hunter
     .turnin 4733 >> Сдайте задание «Останки морской твари» << Hunter
+    .accept 87760 >>Возьмите задание «Святой ныряльщик» << Hunter
     .target Gwennyth Bly'Leggonde
 step
     #optional
@@ -9619,7 +9682,7 @@ step
     >>|cRXP_WARN_Это задание ОЧЕНЬ сложное|r
     .target The Threshwackonator 4100
     .isOnQuest 2078 << Warrior/Paladin/Rogue/Shaman
-step
+step << !Hunter
     #label Turtle4727
     .goto 1439/1,-537.23,7543.01--c:1439,53.113,18.099
     >>Нажмите на Выброшенная на берег морская черепаха
@@ -9661,6 +9724,10 @@ step
     #label DeleteGyromast
     #optional
     .destroy 7442 >> Удалите |T134459:0|tКлюч Штурмана из сумок, он больше не нужен
+step << Hunter
+    .goto Darkshore,48.5,12.3
+    >>Выплывите в море и найдите |cRXP_ENEMY_Укротительница из клана Гремучей Чешуи|r. Убейте её и заберите |T134924:0|t[|cRXP_LOOT_Жезл беспредельной власти|r]
+    .complete 87760,1 --Rod of Deep Dominion (1)
 step << !NightElf/!Dwarf Hunter/!Human Hunter/!Druid
     #completewith BeachedCloak
     #map Darkshore
@@ -9711,6 +9778,7 @@ step << !NightElf !Hunter
     #completewith next
     .deathskip >> Умрите и воскресните у Целитель душ
     .target Spirit Healer
+    .subzoneskip 442
 step << !NightElf
     .goto 1439/1,492.36,6581.08--c:1439,37.394,40.128
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тандрис Ветропряд
@@ -9871,12 +9939,19 @@ step << NightElf/Dwarf Hunter/Human Hunter/Skyborne Hunter
     #completewith next
     .hs >> Камень возвращения в Аубердин
     .cooldown item,6948,>0,1
-step
+step << !Hunter
     #label BeachedCloak
     .goto 1439/1,537.75,6363.01,8,0--c:1439,36.701,45.122
     .goto 1439/1,542.99,6342.31--c:1439,36.621,45.596
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гвеннид Блай'Леггонд
     .turnin 4727 >> Сдайте задание «Выброшенная на берег морская черепаха»
+    .target Gwennyth Bly'Leggonde
+step << Hunter
+    #label BeachedCloak
+    .goto 1439/1,537.75,6363.01,8,0--c:1439,36.701,45.122
+    .goto 1439/1,542.99,6342.31--c:1439,36.621,45.596
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гвеннид Блай'Леггонд
+    .turnin 87760 >>Сдайте задание «Святой ныряльщик»
     .target Gwennyth Bly'Leggonde
 step
     #requires DeleteGyromast
@@ -10285,7 +10360,7 @@ step << !Skyborne
     #completewith orcs
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Дунгар Долгопив
-    .fly Redridge >> Летите в Красногорье << !NightElf !Dwarf/!Hunter
+    .fly Redridge >>Летите в Красногорье << !NightElf !(Dwarf Hunter)
     .fp Stormwind >> Получите маршрут полёта в Штормграде << NightElf/Dwarf Hunter
     .target Dungar Longdrink
     .zoneskip Redridge Mountains
@@ -11322,13 +11397,13 @@ step
     .accept 5321 >> Возьмите задание «Спящий пробудился»
     .target Kerlonian Evershade
     .isQuestTurnedIn 731 --Only shows if Prospector was already escorted
-step
-    #optional
-    .isOnQuest 5321
-    .goto 1439/1,34.78,5001.570
-    >>Откройте Сундук Керлониана. Заберите оттуда |T134229:0|t[Рог Пробуждения]
-    .complete 5321,1 -- Horn of Awakening (1)
-    .isQuestTurnedIn 731 --Only shows if Prospector was already escorted
+--step
+--    #optional
+--    .isOnQuest 5321
+--    .goto 1439/1,34.78,5001.570
+--    >>Open |cRXP_PICK_Kerlonian's Chest|r. Loot it for the |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r]
+--    .complete 5321,1 -- Horn of Awakening (1)
+--    .isQuestTurnedIn 731 --Only shows if Prospector was already escorted
 step
     #sticky
     #label prospector
@@ -11440,7 +11515,7 @@ step
     .goto 1439/1,190.40,4766.29--c:1439,42.004,81.688
     >>Сопроводите Волкор
     >>После третьего факела у выхода из пещеры с обеих сторон появится Фурболг и атакует Волкор
-    >>На полпути к дороге с обеих сторон появятся Фурболги и атакуют Волкор
+    >>На полпути к дороге с обеих сторон появятся |cRXP_ENEMY_фурболги|r и атакуют |cRXP_FRIENDLY_Волкор|r
     .complete 994,1 --Help Volcor to the road (1)
     .isQuestTurnedIn 993
 step
@@ -11457,19 +11532,19 @@ step
     .accept 5321 >> Возьмите задание «Спящий пробудился»
     .target Kerlonian Evershade
     .itemcount 13536,<1 --Horn of Awakening
-step
-    .isOnQuest 5321
-    .goto 1439/1,34.78,5001.570
-    >>Откройте Сундук Керлониана. Заберите оттуда |T134229:0|t[Рог Пробуждения]
-    .complete 5321,1 -- Horn of Awakening (1)
-    .itemcount 13536,<1 --Horn of Awakening
+--step
+--    .isOnQuest 5321
+--    .goto 1439/1,34.78,5001.570
+--    >>Open |cRXP_PICK_Kerlonian's Chest|r. Loot it for the |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r]
+--    .complete 5321,1 -- Horn of Awakening (1)
+--    .itemcount 13536,<1 --Horn of Awakening
 step
     #label Kerlonian
     .goto 1439/1,206.400,4402.500
     >>|cRXP_WARN_Сопроводите Керлониан Вечный Сумрак к его сумке |cRXP_WARN_в Темных берегах|r|r
     .use 13536 >> |cRXP_WARN_Используйте|r |T134229:0|t[Рог Пробуждения] |cRXP_WARN_всякий раз, когда Керлониан Вечный Сумрак засыпает рядом с ним|r
     >>|cRXP_WARN_По возможности избегайте бега по главной дороге. Противники появляются, только если вы на дороге|r
-    .complete 5321,2
+    .complete 5321,1
     .isOnQuest 5321
 step
     #label AshenStart
@@ -12220,11 +12295,11 @@ step
     >>|cRXP_WARN_Это задание на время: вы должны сопроводить его к его сумке за 20 минут|r
     .accept 5321 >> Возьмите задание «Спящий пробудился»
     .target Kerlonian Evershade
-step
-    .goto 1439/1,34.78,5001.570
-    >>Откройте Сундук Керлониана. Заберите оттуда |T134229:0|t[Рог Пробуждения]
-    .complete 5321,1 -- Horn of Awakening (1)
-    .isOnQuest 5321
+--step
+--    .goto 1439/1,34.78,5001.570
+--    >>Open |cRXP_PICK_Kerlonian's Chest|r. Loot it for the |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r]
+--    .complete 5321,1 -- Horn of Awakening (1)
+--    .isOnQuest 5321
 step
     #completewith volcorEnd
     .goto 1440/1,128.01,3305.31
@@ -12262,7 +12337,7 @@ step
     >>|cRXP_WARN_Сопроводите Керлониан Вечный Сумрак к его сумке |cRXP_WARN_в Темных берегах|r|r
     .use 13536 >> |cRXP_WARN_Используйте|r |T134229:0|t[Рог Пробуждения] |cRXP_WARN_всякий раз, когда Керлониан Вечный Сумрак засыпает рядом с ним|r
     >>|cRXP_WARN_По возможности избегайте бега по главной дороге. Противники появляются, только если вы на дороге|r
-    .complete 5321,2
+    .complete 5321,1
     .isOnQuest 5321
 step
     #completewith tower
@@ -12472,13 +12547,13 @@ step
 step
     #label QuarryStart
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .accept 96392 >> Возьмите задание «Стража Фарсена»
     .target Earthseer Farsen
 step
     .isOnQuest 96392
     .goto 1426/0,-1394.24,-5797.83
-    .gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Earthseer Farsen|r, чтобы увидеть его дальнее зрение
+    .gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Землевидец Фарсен|r, чтобы увидеть его дальнее зрение
     >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
     .target Earthseer Farsen
 step
@@ -12486,14 +12561,14 @@ step
     .aura -1293681 >> |cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
 step << skip
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
     .complete 96392,1 -- Use Farsen's Farsight
     .skipgossip
     .target Earthseer Farsen
 step
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     >>|cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
     .turnin 96392 >> Сдайте задание «Стража Фарсена»
     --.accept 96390 >> Возьмите задание «Пресеките в зародыше»
@@ -12511,7 +12586,7 @@ step
     .mob Dark Iron Spy
 step
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .turnin 96391 >> Сдайте задание «Подземная карта»
     .accept 96393 >> Возьмите задание «Вторжение в Старый Стальгорн»
     .target Earthseer Farsen
@@ -12519,7 +12594,7 @@ step
     #optional
     .isQuestComplete 96390
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .turnin 96390 >> Сдайте задание «Пресеките в зародыше»
     .target Earthseer Farsen
 step
@@ -13109,14 +13184,14 @@ step
     >>|T135997:0|tРыло жутеклыка
     >>|T134185:0|tОкра
     >>|T134341:0|tПечень жутеклыка
-    -->>|T4548890:0|t[Изопружина голема]
+    >>|T4548890:0|t[Изопружина голема]
     -->>|T132995:0|t[Гиростабилизатор сборщика урожая]
     .collect 729,3,38,1 -- Stringy Vulture Meat (3)
     .collect 730,3,38,1 -- Murloc Eye (3)
     .collect 731,3,38,1 -- Goretusk Snout (3)
     .collect 732,3,38,1 -- Okra (3)
     .collect 723,8,22,1 -- Goretusk Liver (8)
-    --.collect 255007,14,92909,1 -- Golem Isospring (14)
+    .collect 255007,14,92909,1 -- Golem Isospring (14)
     --.collect 255010,5,92909,1 -- Harvester Gyrostabilizer (5)
     .target Auctioneer Jaxon
 
@@ -13130,7 +13205,7 @@ step << Human
 step << !Skyborne
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Дунгар Долгопив
-    .fly Westfall >> Летите в Западный Край << !NightElf !Dwarf/!Hunter
+    .fly Westfall >>Летите в Западный Край << !NightElf !(Dwarf Hunter)
     .fp Stormwind >> Получите маршрут полёта в Штормграде << NightElf/Dwarf Hunter
     .target Dungar Longdrink
 step
@@ -13184,6 +13259,14 @@ step
     .target Gryan Stoutmantle
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гриан Камнегрив
     .accept 12 >> Возьмите задание «Народное ополчение»
+    .turnin 98021 >>Сдайте задание «Путешествие на Сторожевой холм» << Skyborne
+step
+    #optional
+    .goto 1436/0,1045.12,-10508.80
+    .target Gryan Stoutmantle
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гриан Камнегрив
+    .accept 65 >>Братство Справедливости
+    .xp <14,1
 step << skip
     .goto 1436/0,1041.97,-10511.13
     .target Captain Danuvin
@@ -13247,20 +13330,34 @@ step
     .isOnQuest 399
     .goto 1436/0,1602.67,-10629.67,75 >> Идите на ферму Алекстона
     >>|cRXP_WARN_По пути выполняйте другие цели заданий|r
-step << skip -- quests drop rate is beyond dreadful. over 50 kills to complete
+step
+    #optional
+    .itemcount 255007,10 -- only accepting this quest if they bought a bunch of isosprings from AH
     .goto 1436/0,1213.400,-10153.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ozwin Ironsprocket::253395 в амбаре
     .target Ozwin Ironsprocket::253395
     .accept 92909 >>Возьмите задание «Урожай жнецов»
 step
-    #sticky
+    .isNotOnQuest 92909
     #completewith bennytime
     >>Убейте Дозорный полей — они стоят на полях, мимо которых вы пробегаете
     >>Собирайте с них Окра и Бурдюк с маслом
     .mob Harvest Watcher
     .complete 9,1 --Havest Watcher slain (20)
     .collect 732,3,38,1 --Okra (3)
-    .collect 814,5,103,1 --Flask of Oil (5)
+    .collect 814,5,103,1,1 --Flask of Oil (5)
+step
+    #optional
+    .isOnQuest 92909
+    #completewith bennytime
+    >>Убейте Дозорный полей — они стоят на полях, мимо которых вы пробегаете
+    >>Соберите с них |cRXP_LOOT_Окра|r, |cRXP_LOOT_Бурдюки с маслом|r, |cRXP_LOOT_Изопружины голема|r и |cRXP_LOOT_Гиростабилизаторы сборщика урожая|r
+    .mob Harvest Watcher
+    .complete 9,1 --Havest Watcher slain (20)
+    .collect 732,3,38,1 --Okra (3)
+    .collect 814,5,103,1,1 --Flask of Oil (5)
+    .complete 92909,1 -- Golem Isosprings (14)
+    .complete 92909,2 -- Harvester Gyrostabilizer (5)
 step
     .goto 1436/0,1748.27,-10672.13
     >>Откройте Сундук Алекстона. Заберите оттуда Простой компас
@@ -13398,7 +13495,6 @@ step
     .goto 1436/0,1213.400,-10153.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ozwin Ironsprocket::253395
     .target Ozwin Ironsprocket::253395
-    .accept 92909 >>Возьмите задание «Урожай жнецов»
     .turnin 92909 >>Сдайте задание «Урожай жнецов»
     .itemcount 255007,14 -- Golem Isospring (14)
     .itemcount 255010,5 -- Harvester Gyrostabilizer (5)
@@ -13417,6 +13513,13 @@ step
     .isQuestComplete 38
     .target Salma Saldean
 step
+    #optional
+    #completewith HarvestW
+    .isOnQuest 92909
+    >>Соберите с |cRXP_ENEMY_Дозорные полей|r |cRXP_LOOT_Изопружины голема|r и |cRXP_LOOT_Гиростабилизаторы сборщика урожая|r
+    .complete 92909,1 -- Golem Isosprings (14)
+    .complete 92909,2 -- Harvester Gyrostabilizer (5)
+step
     .isQuestAvailable 38
     .goto 1436/0,1132.27,-10146.67,60,0
     .goto 1436/0,1238.67,-9907.73,80,0
@@ -13431,7 +13534,7 @@ step
     .complete 9,1 --Harvest Watcher (20)
     .mob Harvest Watcher
     .collect 732,3,38,1 --Okra (3)
-    .collect 814,5,103,1 --Flask of Oil (5)
+    .collect 814,5,103,1,1 --Flask of Oil (5)
 step
     .isQuestTurnedIn 38
     #label HarvestW
@@ -13447,7 +13550,23 @@ step
     >>Убейте Дозорный полей. Соберите с них Бурдюки с маслом
     .complete 9,1 --Harvest Watcher (20)
     .mob Harvest Watcher
-    .collect 814,5,103,1 --Flask of Oil (5)
+    .collect 814,5,103,1,1 --Flask of Oil (5)
+step
+    .isOnQuest 92909
+    #optional
+    .goto 1436/0,1132.27,-10146.67,60,0
+    .goto 1436/0,1238.67,-9907.73,80,0
+    .goto 1436/0,1460.22,-10224.83,80,0
+    .goto 1436/0,1132.27,-10146.67,80,0
+    .goto 1436/0,1238.67,-9907.73,80,0
+    .goto 1436/0,1460.22,-10224.83,80,0
+    .goto 1436/0,1132.27,-10146.67,60,0
+    .goto 1436/0,1460.22,-10224.83,60,0
+    .goto 1436/0,1238.67,-9907.73
+    >>Убейте |cRXP_ENEMY_Дозорные полей|r. Соберите с них |cRXP_LOOT_Изопружины голема|r и |cRXP_LOOT_Гиростабилизаторы сборщика урожая|r
+    .complete 92909,1 -- Golem Isosprings (14)
+    .complete 92909,2 -- Harvester Gyrostabilizer (5)
+    .mob Harvest Watcher
 step
     #optional
     .isQuestComplete 9
@@ -13456,15 +13575,6 @@ step
 	.target Farmer Saldean
     .goto 1436/0,1055.27,-10128.70
     .turnin 9 >> Сдайте задание «Поля смерти»
-step
-    #optional
-    .goto 1436/0,1213.400,-10153.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ozwin Ironsprocket::253395
-    .target Ozwin Ironsprocket::253395
-    .accept 92909 >>Возьмите задание «Урожай жнецов»
-    .turnin 92909 >>Сдайте задание «Урожай жнецов»
-    .itemcount 255007,14 -- Golem Isospring (14)
-    .itemcount 255010,5 -- Harvester Gyrostabilizer (5)
 step
     .goto 1436/0,1179.52,-10382.57,75,0
     .goto 1436/0,1138.22,-10474.97,75,0
@@ -13501,7 +13611,6 @@ step
     .goto 1436/0,1213.400,-10153.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ozwin Ironsprocket::253395
     .target Ozwin Ironsprocket::253395
-    .accept 92909 >>Возьмите задание «Урожай жнецов»
     .turnin 92909 >>Сдайте задание «Урожай жнецов»
     .itemcount 255007,14 -- Golem Isospring (14)
     .itemcount 255010,5 -- Harvester Gyrostabilizer (5)
@@ -13553,6 +13662,11 @@ step
 	.target Gryan Stoutmantle
     .goto 1436/0,1045.12,-10508.80
     .accept 65 >> Возьмите задание «Братство Справедливости»
+step << Skyborne
+    .goto 1436/0,1037.42,-10628.27
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тор
+    .fp Westfall >>Получите точку полёта в Западном Крае
+    .target Thor
 step
     #optional
     .isQuestComplete 102
@@ -14471,6 +14585,29 @@ step
     .use 14338
 step
     #optional
+    .goto 1439/1,445.66,6535.79--c:1439,38.107,41.165
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Горбольд Сталерук
+    .turnin 982 >>Сдайте задание «Безбрежное море, глубокий океан»
+    .target Gorbold Steelhand
+    .isQuestComplete 982
+step
+    #optional
+    .goto 1439/1,472.32,6556.100
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Аландариан Песня Ночи
+    .accept 2178 >>Возьмите задание «Спокойная жизнь долгоногов»
+    .turnin 2178 >>Сдайте задание «Спокойная жизнь долгоногов»
+    .target Alanndarian Nightsong
+    .itemcount 5469,5 -- Strider Meat (5)
+    .skill cooking,<10,1 -- step only displays if skill is 10 or higher
+step
+    #label TOTH
+    .goto 1439/1,492.36,6581.08--c:1439,37.394,40.128
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тандрис Ветропряд
+    .turnin 958 >>Сдайте задание «Инструменты высокорожденных»
+    .target Thundris Windweaver
+    .isQuestComplete 958
+step
+    #optional
     .goto 1439/1,397.45,6437.50--c:1439,38.843,43.416
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тарнариун Исцелитель Деревьев
     .turnin 2138 >> Сдайте задание «Избавление от заразы»
@@ -14499,29 +14636,6 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Часовой Элисса Звездный Ветер наверху
     .accept 965 >> Возьмите задание «Башня Алталакса»
     .target Sentinel Elissa Starbreeze
-step
-    #optional
-    .goto 1439/1,445.66,6535.79--c:1439,38.107,41.165
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Горбольд Сталерук
-    .turnin 982 >> Сдайте задание «Безбрежное море, глубокий океан»
-    .target Gorbold Steelhand
-    .isQuestComplete 982
-step
-    #optional
-    .goto 1439/1,472.32,6556.100
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Аландариан Песня Ночи
-    .accept 2178 >> Возьмите задание «Спокойная жизнь долгоногов»
-    .turnin 2178 >> Сдайте задание «Спокойная жизнь долгоногов»
-    .target Alanndarian Nightsong
-    .itemcount 5469,5 -- Strider Meat (5)
-    .skill cooking,<10,1 -- step only displays if skill is 10 or higher
-step
-    #label TOTH
-    .goto 1439/1,492.36,6581.08--c:1439,37.394,40.128
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тандрис Ветропряд
-    .turnin 958 >> Сдайте задание «Инструменты высокорожденных»
-    .target Thundris Windweaver
-    .isQuestComplete 958
 step
     .goto 1439/1,-157.40,6207.81--c:1439,47.314,48.676
     >>Нажмите на Таинственный красный кристалл
@@ -14673,10 +14787,8 @@ step
     .goto 1439/1,537.75,6363.01,8,0--c:1439,36.701,45.122
     .goto 1439/1,542.99,6342.31--c:1439,36.621,45.596
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гвеннид Блай'Леггонд
-    .turnin 4723 >> Сдайте задание «Выброшенное на берег морское существо»
     .turnin 4725 >> Сдайте задание «Выброшенная на берег морская черепаха»
     .target Gwennyth Bly'Leggonde
-    .isOnQuest 4723
 
 ----Start of Druid Quest section----
 step << Druid
@@ -14737,7 +14849,6 @@ step << Druid
 step
     .hs >> Камень возвращения: Штормград
     .zoneskip Stormwind City
-    .zoneskip Darkshore
     .zoneskip Ironforge
 step
     .goto 1453/0,566.600,-8845.500
@@ -14817,13 +14928,6 @@ step << Hunter
     .target Einris Brightspear
     .zoneskip Dun Morogh
     .zoneskip Ironforge
-step << Hunter
-    .goto 1453/0,553.22,-8422.23
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Каррина Мекенда
-    .trainer >> Изучите заклинания своего питомца
-    .target Karrina Mekenda
-    .zoneskip Dun Morogh
-    .zoneskip Ironforge
 step << Rogue
     .goto 1453/0,377.47,-8752.39
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Осборн
@@ -14842,14 +14946,55 @@ step << Warrior
     .zoneskip Dun Morogh
     .zoneskip Ironforge
 step
-    #completewith next
+    .goto 1453/0,501.200,-8468.601
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Вилдер Крапивец
+    .accept 167 >>Возьмите задание «О брат...»
+    .accept 168 >>Возьмите задание «Собирая воспоминания»
+    .target Wilder Thistlenettle
+    .zoneskip Dun Morogh
+    .zoneskip Ironforge
+step << Hunter
+    .goto 1453/0,553.22,-8422.23
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Каррина Мекенда
+    .trainer >>Изучите заклинания своего питомца
+    .target Karrina Mekenda
+    .zoneskip Dun Morogh
+    .zoneskip Ironforge
+step
+    .goto 1453/0,634.700,-8390.800
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Шони Молшунья
+    .accept 2040 >>Возьмите задание «Подземный штурм»
+    .target Shoni the Shilent
+    .zoneskip Dun Morogh
+    .zoneskip Ironforge
+step
+    #completewith TramIF
     .goto 1453/0,562.300,-8385.300,20,0
     .goto 1453/0,522.000,-8352.101
     .subzone 2257 >>Войдите в Подземный трамвай
     .zoneskip Ironforge
     .zoneskip Dun Morogh
 step
-    .zone Ironforge >> Поезжайте на трамвае в Стальгорн
+    >>|cRXP_WARN_Садитесь на метро Deeprun до стороны Железного Клыка|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите с |cRXP_FRIENDLY_Монти|r на средней платформе на стороне Железного Крепости трамвая Deeprun
+    >>|cRXP_WARN_Пропустите этот шаг, если у вас 18-й уровень или выше|r
+    .accept 6661 >>Возьмите задание «Охота на крыс»
+    .target Monty
+    .xp >17,1
+step
+    .isOnQuest 6661
+    >>|cRXP_WARN_Используйте|r |T133942:0|t[Флейта крысолова] |cRXP_WARN на |cRXP_ENEMY_Подземная крыса|r внутри Подземного трамвая|r
+    .complete 6661,1 --Rats Captured (x5)
+    .use 17117
+    .mob Deeprun Rat
+step
+    .isQuestComplete 6661
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите с |cRXP_FRIENDLY_Монти|r в трамвае Пробежного Туннеля
+    .turnin 6661 >>Сдайте задание «Охота на крыс»
+    .target Monty
+step
+    #label TramIF
+    .zone Ironforge >>Поезжайте на трамвае и войдите в Стальгорн
     .zoneskip Dun Morogh
 ]])
 RXPGuides.RegisterGuide([[
@@ -14860,9 +15005,9 @@ RXPGuides.RegisterGuide([[
 #subgroup Dungeon Guide 1-20
 --#groupid RXP-SRGCE-A1
 #name 17-18 Hall of Thanes
-#displayname 17-18 Чертоги Танов
+#displayname 17-18 Чертоги танов
 #next 18-19 Ruins of Lordaeron
-#displayname 16-17 Зал Тейнов << NightElf
+#displayname 16-17 Чертоги танов << NightElf
 
 step << Skyborne
     .goto 1455/0,-1152.40,-4821.13
@@ -14878,13 +15023,13 @@ step << !NightElf
 step << !NightElf
     #label QuarryStart
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .accept 96392 >> Возьмите задание «Стража Фарсена»
     .target Earthseer Farsen
 step << !NightElf
     .isOnQuest 96392
     .goto 1426/0,-1394.24,-5797.83
-    .gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Earthseer Farsen|r, чтобы увидеть его дальнее зрение
+    .gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Землевидец Фарсен|r, чтобы увидеть его дальнее зрение
     >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
     .target Earthseer Farsen
 step << !NightElf
@@ -14892,14 +15037,14 @@ step << !NightElf
     .aura -1293681 >> |cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
 step << skip
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
     .complete 96392,1 -- Use Farsen's Farsight
     .skipgossip
     .target Earthseer Farsen
 step << !NightElf
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     >>|cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
     .turnin 96392 >> Сдайте задание «Стража Фарсена»
     --.accept 96390 >> Возьмите задание «Пресеките в зародыше»
@@ -14918,7 +15063,7 @@ step << !NightElf
 step << !NightElf
     #label OII
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .turnin 96391 >> Сдайте задание «Подземная карта»
     .accept 96393 >> Возьмите задание «Вторжение в Старый Стальгорн»
     .target Earthseer Farsen
@@ -14926,13 +15071,13 @@ step << !NightElf
     #optional
     .isQuestComplete 96390
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .turnin 96390 >> Сдайте задание «Пресеките в зародыше»
     .target Earthseer Farsen
 
 step
     #completewith EnterHoT
-    +|cRXP_WARN_Начните искать группу в Зал Тейнов|r
+    +|cRXP_WARN_Начните искать группу в Чертоги танов|r
 step
     #optional
     #label InIronforge
@@ -14948,7 +15093,7 @@ step
     .goto 1455/0,-1010.300,-4850.900,10 >> Спуститесь в Старый Стальгорн через комнату короля Магни
 step
     .goto 1455/0,-971.800,-4820.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Afadra Dunwall
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Афадра Серостен
     .accept 96394 >> Возьмите задание «Неупокоенные мертвецы»
     .target Afadra Dunwall
 step
@@ -14958,18 +15103,18 @@ step
     .goto 1455/0,-988.900,-4854.400,10 >> |cRXP_WARN_Спрыгните на пандус ниже|r
 step
     .goto 1455/0,-968.200,-4803.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Thom Filch
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Том Стаск
     .accept 96403 >> Возьмите задание «Важные реликвии»
     .target Thom Filch
 step
     #label EnterHoT
     .enabledungeon HOT
     .goto 1455/0,-933.200,-4821.900
-    .subzone 16919 >> Войдите в Зал Тейнов
+    .subzone 16919 >> Войдите в Чертоги танов
 
 step
     #completewith FaldrimAnvilmar
-    >>Обыщите Дворфийская реликвия на земле в Зале Тейнов
+    >>Обыщите Дворфийская реликвия на земле в Чертогах танов
     >>|cRXP_WARN_В конце подземелья их тоже можно собрать много|r
     .complete 96403,1 -- Dwarven Heirloom (8)
 step
@@ -14985,7 +15130,7 @@ step
     .target Ghostly Attendant
 step
     #label FaldrimAnvilmar
-    >>Убейте Faldrim Anvilmar
+    >>Убейте Фалдрим Старая Наковальня
     .complete 96395,1 -- Faldrim Anvilmar slain (1)
     .mob Faldrim Anvilmar
 step
@@ -15004,7 +15149,7 @@ step
     .mob +Tormented Soul slain (10)
 step
     #completewith ToU
-    >>Обыщите Дворфийская реликвия на земле в Зале Тейнов
+    >>Обыщите Дворфийская реликвия на земле в Чертогах танов
     >>|cRXP_WARN_В конце подземелья их тоже можно собрать много|r
     .complete 96403,1 -- Dwarven Heirloom (8)
 step
@@ -15016,15 +15161,15 @@ step
     >>Нажмите на |cRXP_PICK_Договор о взаимопонимании|r
     .accept 98423 >> Возьмите задание «Договор о взаимопонимании»
 step
-    >>Обыщите Дворфийская реликвия на земле в Зале Тейнов
+    >>Обыщите Дворфийская реликвия на земле в Чертогах танов
     .complete 96403,1 -- Dwarven Heirloom (8)
 step
-    .zone Ironforge >> |cRXP_WARN_Выйдите из Зала Тейнов. Быстрее всего — бежать прямо по коридору из зала финального босса|r
+    .zone Ironforge >> |cRXP_WARN_Выйдите из Чертогов танов. Быстрее всего — бежать прямо по коридору из зала финального босса|r
     .subzoneskip 16919,1
 
 step
     .goto 1455/0,-968.200,-4803.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Thom Filch
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Том Стаск
     .turnin 96403 >> Сдайте задание «Важные реликвии»
     .target Thom Filch
 step
@@ -15035,10 +15180,10 @@ step
     .goto 1455/0,-993.500,-4817.600,10,0
     .goto 1455/0,-983.700,-4847.800,10,0
     .goto 1455/0,-1022.000,-4842.100,10,0
-    .goto 1455/0,-994.000,-4843.100,10 >> Вернитесь к |cRXP_FRIENDLY_Afadra Dunwall|r наверху пандуса
+    .goto 1455/0,-994.000,-4843.100,10 >> Вернитесь к |cRXP_FRIENDLY_Афадра Серостен|r наверху пандуса
 step
     .goto 1455/0,-971.800,-4820.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Afadra Dunwall
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Афадра Серостен
     .turnin 96394 >> Сдайте задание «Неупокоенные мертвецы»
     .target Afadra Dunwall
 step
@@ -15204,7 +15349,7 @@ step
     .goto 1458/0,170.700,1804.700,20 >>Отправляйтесь в руины Лордерона в Подгороде. Войдите в подземелье
     >>|cRXP_WARN_Остерегайтесь высокоуровневых |cRXP_ENEMY_львов|r, |cRXP_ENEMY_медведей|r, |cRXP_ENEMY_пауков|r и |cRXP_ENEMY_мурлоков|r по пути|r
     >>|cRXP_WARN_Как только вы войдёте в Подгород, автоматически включится режим PvP, и|r |cRXP_ENEMY_Орда|r |cRXP_WARN_сможет вас атаковать|r
-    .link https://www.youtube.com/watch?v=jxmG6_JPFMc >> |cRXP_WARN_Нажмите здесь, чтобы посмотреть видео о том, как попасть в подземелье «Руины Лордерона»|r
+    .link https://www.youtube.com/watch?v=jxmG6_JPFMc >>|cRXP_WARN_Нажмите здесь, чтобы посмотреть видео о том, как попасть в подземелье «Руины Лордерона»|r
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Captain Truman
     .accept 95250 >> Возьмите задание «Мерзкие создания»
@@ -15501,7 +15646,7 @@ step
     .home >> Привяжите камень возвращения к Штормграду
     .target Innkeeper Allison
     .bindlocation 16509
-step << !NightElf !Dwarf/!Hunter
+step << !NightElf !(Dwarf Hunter)
     #completewith TDB1
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Дунгар Долгопив
@@ -15522,7 +15667,7 @@ step << !Skyborne
     .goto 1453/0,484.200,-8832.500,-1
     .goto 1436/0,1037.42,-10628.27,-1
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Дунгар Долгопив или Тор
-    .fly Redridge >> Летите в Красногорье << !NightElf !Dwarf/!Hunter
+    .fly Redridge >>Летите в Красногорье << !NightElf !(Dwarf Hunter)
     .fp Westfall >> Получите маршрут полёта в Западном Крае << NightElf/Dwarf Hunter
     .target Dungar Longdrink
     .target Thor
@@ -15981,13 +16126,7 @@ step
 step
     #label Level20Check
 
-step << !Druid !Rogue
-    .hs >> Камень возвращения: Штормград
-    .cooldown item,6948,>2,1
-    .zoneskip Stormwind City
-    .zoneskip Darkshore
 step
-    #optional
     #completewith DarkshoreBoat
     .goto 1433/0,-2234.900,-9435.300,-1
     .goto 1436/0,1037.42,-10628.27,-1
@@ -16102,12 +16241,6 @@ step << Dwarf Rogue
     .cast 20594 >>|cRXP_WARN_Примените |T136225:0|t[Каменную форму], чтобы снять дебафф |T136230:0|t[Прикосновение Занзила]|r
     .aura -9991
 step << Rogue
-    .hs >> Камень возвращения: Штормград
-    .cooldown item,6948,>2,1
-    .zoneskip Stormwind City
-    .zoneskip Darkshore
-step << Rogue
-    #optional
     #completewith KlavenEnd
     .goto 1436/0,1037.42,-10628.27
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тор
@@ -16451,10 +16584,17 @@ step << Druid
     .target Vesprystus
     .zoneskip Darkshore
 step
+    .goto 1439/1,515.55,6406.32
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Шосси, внизу
+    .home >>Установите ваше место возрождения в Обердине
+    .target Innkeeper Shaussiy
+    .bindlocation 442
+step
     .goto 1439/1,497.08,6427.72--c:1439,37.322,43.640
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Баритас Лунный Сумрак
     .accept 947 >> Возьмите задание «Грибы из пещеры»
     .target Barithras Moonshade
+    .maxlevel 21
 step
     #optional
     .isOnQuest 4763
@@ -16462,6 +16602,7 @@ step
     >>|cRXP_WARN_Используйте|r |T133748:0|tПустая чаша Очищения |cRXP_WARN_у лунного колодца в Аубердине|r
     .collect 12347,1,4763,1 --Filled Cleansing Bowl (1)
     .use 12346
+    .maxlevel 21
 step
     .goto 1439/1,489.41,6506.36--c:1439,37.439,41.839
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Археолог Холли
@@ -16473,6 +16614,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тандрис Ветропряд
     .accept 4763 >> Возьмите задание «Порабощенные фурболги Чернолесья»
     .target Thundris Windweaver
+    .maxlevel 21
 step
     .isOnQuest 3765
     .goto 1439/1,431.300,6454.000
@@ -16502,6 +16644,7 @@ step
     >>|cRXP_WARN_Используйте|r |T133748:0|tПустая чаша Очищения |cRXP_WARN_у лунного колодца в Аубердине|r
     .collect 12347,1,4763,1 --Filled Cleansing Bowl (1)
     .use 12346
+    .maxlevel 21
 step
     #optional
     .goto 1439/1,48.66,6748.71--c:1439,44.168,36.289
@@ -16523,6 +16666,7 @@ step
     .complete 4763,1 --Talisman of Corruption (1)
     .disablecheckbox
     .itemcount 12355,<1 --Talisman of Corruption (<1)
+    .maxlevel 21
 step
     .isOnQuest 2139
     .goto 1439/1,-503.63,6732.95,45,0
@@ -16546,6 +16690,7 @@ step
     .complete 4763,1 --Talisman of Corruption (1)
     .disablecheckbox
     .itemcount 12355,<1 --Talisman of Corruption (<1)
+    .maxlevel 21
 step
     .isOnQuest 4763
     #sticky
@@ -16561,6 +16706,7 @@ step
     .complete 4763,1 --Talisman of Corruption (1)
     .disablecheckbox
     .itemcount 12355,<1 --Talisman of Corruption (<1)
+    .maxlevel 21
 step
     .isOnQuest 4763
     #optional
@@ -16570,6 +16716,7 @@ step
     .cast 16072 >> |cRXP_WARN_Используйте|r |T134712:0|tНаполненная чаша Очищения |cRXP_WARN_у Большой костер, чтобы призвать|r Забраксис
     .timer 17,The Blackwood Corrupted RP
     .use 12347
+    .maxlevel 21
 step
     .isOnQuest 4763
     #requires Blackwood3
@@ -16579,6 +16726,7 @@ step
     .use 12347
     .complete 4763,1 -- Talisman of Corruption (1)
     .mob Xabraxxis
+    .maxlevel 21
 step
     .goto 1439/1,-690.31,6751.29,12,0
     .goto 1439/1,-706.68,6748.23,12,0
@@ -16598,6 +16746,7 @@ step
     .goto 1439/1,-663.45,6877.49
     .complete 947,2 --Death Cap (1)
     .goto 1439/1,-685.72,6746.49
+    .maxlevel 21
 step
     .goto 1439/1,-659.06,7246.69--c:1439,54.973,24.885
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Балтул Удар Тени
@@ -16727,6 +16876,7 @@ step
     .goto 1439/1,-537.23,7543.01--c:1439,53.113,18.099
     >>Нажмите на Выброшенная на берег морская черепаха
     .accept 4727 >> Возьмите задание «Останки морской черепахи»
+    .maxlevel 21
 step << Druid
     .goto 1439/1,-259.32,7839.03
     >>|cRXP_WARN_Отплывите на глубину|r
@@ -16754,20 +16904,26 @@ step << Druid
     .turnin 272 >> Сдайте задание «Испытание морского льва»
     .accept 5061 >> Возьмите задание «Водный облик»
     .target Dendrite Starblaze
-step << Druid
-    .isOnQuest 5061
-    .goto 1450/1,-2489.25,7457.07
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Синдрайл
-    .target Sindrayl
-    .fly Darkshore >> Летите в Тёмные берега
-    .zoneskip Darkshore
+--step << Druid
+--    .isOnQuest 5061
+--    .goto 1450/1,-2489.25,7457.07
+--    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Sindrayl|r
+--    .target Sindrayl
+--    .fly Darkshore >> Fly to Darkshore
+--    .zoneskip Darkshore
 step
     #sticky
     #optional
     .destroy 7442 >> Удалите |T134459:0|tКлюч Штурмана из сумок, он больше не нужен
 step
+    .hs >>Камень возвращения в Аубердин
+    .bindlocation 442
+    .cooldown item,6948,>2,1
+step
+    #optional
     #completewith ReturnAuberdine
     .subzone 442 >> Вернитесь в Аубердин
+
 step
     .isQuestComplete 2139
     .goto 1439/1,397.45,6437.50--c:1439,38.843,43.416
@@ -16790,6 +16946,7 @@ step
     .goto 1439/1,504.41,6402.39
     >>Нажмите на |cRXP_PICK_Объявление о розыске|r
     .accept 4740 >> Возьмите задание «РАЗЫСКИВАЕТСЯ: Глубомрак!»
+    .maxlevel 21
 step
     #label ReturnAuberdine
     .isOnQuest 4727
@@ -16804,6 +16961,10 @@ step
     .accept 4728 >> Возьмите задание «Останки морской твари»
     .isQuestTurnedIn 4681
 step
+    #optional
+    #sticky
+    .abandon 4763 >>Откажитесь от задания «Порабощенные фурболги Чернолесья»
+step
     .goto 1439/1,621.07,4989.95,0--c:1439,35.429,76.566
     .goto 1439/1,621.07,4989.95,60,0--c:1439,35.429,76.566
     .goto 1439/1,541.75,4991.52
@@ -16816,18 +16977,28 @@ step
     .mob Greymist Warrior
     .mob Greymist Hunter
     .mob Greymist Coastrunner
+    .maxlevel 21
 step
+    .isOnQuest 948
+    .goto 1439/1,88.81,5001.87--c:1439,43.555,76.293
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ону
+    .turnin 948 >>Сдайте задание «Ону»
+    .target Onu
+step
+    #optional
     #label Onu
     .goto 1439/1,88.81,5001.87--c:1439,43.555,76.293
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ону
     .turnin 948 >> Сдайте задание «Ону»
     .accept 944 >> Возьмите задание «Меч Властителя»
     .target Onu
+    .maxlevel 21
 step
     #label MasterG
     .goto 1439/1,417.30,4575.82,100 >> Идите к Мечу Властителя
     .subzoneskip 449
     .isOnQuest 944
+    .maxlevel 21
 step
     #optional
     #completewith FunandGames
@@ -16837,22 +17008,26 @@ step
     .collect 5352,1,968,1 --Book: The Powers Below (1)
     .mob Twilight Disciple
     .mob Twilight Thug
+    .maxlevel 21
 step
     #optional
     .goto 1439/1,390.700,4542.700
     >>Обнаружьте Меч Властителя
     .complete 944,1 --Enter the Master's Glaive (1)
+    .maxlevel 21
 step
     #optional
     #completewith next
     .cast 5809 >> |cRXP_WARN_Используйте|r |T134715:0|tФиал Виденья |cRXP_WARN_и поставьте его на землю|r
     .use 5251
+    .maxlevel 21
 step
     .goto 1439/1,417.30,4575.82
     >>|cRXP_WARN_Нажмите на Гадальная чаша на земле|r
     .turnin 944 >> Сдайте задание «Меч Властителя»
     .accept 949 >> Возьмите задание «Лагерь Сумеречного Молота»
     .use 5251
+    .maxlevel 21
 step
     #label FunandGames
     .goto 1439/1,417.49,4575.82--c:1439,38.537,86.050
@@ -16860,6 +17035,7 @@ step
     .turnin 949 >> Сдайте задание «Лагерь Сумеречного Молота»
     .accept 950 >> Возьмите задание «Возвращение к Ону»
     .accept 98042 >>Возьмите задание «Пока это только игра...»
+    .maxlevel 21
 step
     #completewith TheryluneEnd
     >>Убейте Послушник из культа Сумеречного Молота и Лиходей из культа Сумеречного Молота. Собирайте с них Несравненное око и |T133743:0|t[Книга "Подземные Силы"]
@@ -16870,18 +17046,21 @@ step
     .mob +Twilight Thug
     .collect 5352,1,968,1 --Book: The Powers Below (1)
     .disablecheckbox
+    .maxlevel 21
 step
     .goto 1439/1,409.44,4521.01--c:1439,38.660,87.305
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Тирелин. Это начнёт сопровождение
     >>|cRXP_WARN_Пропустите этот шаг, если её нет на месте|r
     .accept 945 >> Возьмите задание «Спасение Тирелин»
     .target Therylune
+    .maxlevel 21
 step
     #label TheryluneEnd
     .goto 1439/1,288.26,4530.40
     >>|cRXP_WARN_Выведите Тирелин из Меча Властителя|r
     .complete 945,1 --Escort Therylune away from the Master's Glaive (1)
     .isOnQuest 945
+    .maxlevel 21
 step
     #loop
     .goto 1439/1,376.800,4608.600,40,0
@@ -16895,6 +17074,7 @@ step
     .mob +Twilight Thug
     .collect 5352,1,968,1 --Book: The Powers Below (1)
     .disablecheckbox
+    .maxlevel 21
 step
     #optional
     #sticky
@@ -16923,25 +17103,31 @@ step
     .goto 1439/1,803.48,4808.95--c:1439,32.644,80.711
     >>Нажмите на Выброшенная на берег морская тварь
     .accept 4730 >> Возьмите задание «Останки морской твари»
+    .maxlevel 21
 step
     .isQuestTurnedIn 4681
     .goto 1439/1,865.97,4678.43--c:1439,31.690,83.700
     >>|cRXP_WARN_Осторожно: урон от|r |T136048:0|tМолния |cRXP_WARN_у Оракул из племени Серой Мглы, а ещё они лечатся|r |T136052:0|tВолна исцеления|r
     >>Нажмите на Выброшенная на берег морская черепаха
     .accept 4731 >> Возьмите задание «Останки морской черепахи»
+    .maxlevel 21
 step
     .isQuestTurnedIn 4681
     .goto 1439/1,896.17,4597.04--c:1439,31.229,85.564
     >>|cRXP_WARN_Осторожно: урон от|r |T136048:0|tМолния |cRXP_WARN_у Оракул из племени Серой Мглы, а ещё они лечатся|r |T136052:0|tВолна исцеления|r
     >>Нажмите на Выброшенная на берег морская черепаха
     .accept 4732 >> Возьмите задание «Останки морской черепахи»
+    .maxlevel 21
 step
     .isQuestTurnedIn 4681
     .goto 1439/1,894.73,4516.04--c:1439,31.251,87.419
     >>Нажмите на Выброшенная на берег морская тварь
     .accept 4733 >> Возьмите задание «Останки морской твари»
     >>|cRXP_WARN_Осторожно: урон от|r |T136048:0|tМолния |cRXP_WARN_у Оракул из племени Серой Мглы, а ещё они лечатся|r |T136052:0|tВолна исцеления|r
+    .maxlevel 21
 step
+    #optional
+    .isOnQuest 950
     .goto 1439/1,88.81,5001.87--c:1439,43.555,76.293
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ону
     .turnin 950 >> Сдайте задание «Возвращение к Ону»
@@ -16953,46 +17139,30 @@ step
     .accept 968 >> Возьмите задание «Силы из-под земли»
     .use 5352
     .itemcount 5352,1
-step
-    #optional
+step -- only want to do this if turned in 950 and already next to onu
+    .isQuestTurnedIn 950
     .goto 1439/1,33.40,4996.11--c:1439,44.401,76.425
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Керлониан Вечный Сумрак, чтобы начать сопровождение
     >>|cRXP_WARN_Пропустите этот шаг, если его нет на месте. Его возрождение может занять до 25 минут|r
     >>|cRXP_WARN_Это задание на время: вы должны сопроводить его к его сумке за 20 минут|r
     .accept 5321 >> Возьмите задание «Спящий пробудился»
     .target Kerlonian Evershade
-    .isQuestTurnedIn 731 --Only shows if Prospector was already escorted
-step
-    #optional
-    .isOnQuest 5321
-    .goto 1439/1,34.78,5001.570
-    >>Откройте Сундук Керлониана. Заберите оттуда |T134229:0|t[Рог Пробуждения]
-    .complete 5321,1 -- Horn of Awakening (1)
-    .isQuestTurnedIn 731 --Only shows if Prospector was already escorted
-step
-    .goto 1439/1,33.40,4996.11--c:1439,44.401,76.425
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Керлониан Вечный Сумрак, чтобы начать сопровождение
-    >>|cRXP_WARN_Пропустите этот шаг, если его нет на месте. Его возрождение может занять до 25 минут|r
-    >>|cRXP_WARN_Это задание на время: вы должны сопроводить его к его сумке за 20 минут|r
-    .accept 5321 >> Возьмите задание «Спящий пробудился»
-    .target Kerlonian Evershade
-    .itemcount 13536,<1 --Horn of Awakening
-step
-    .isOnQuest 5321
-    .goto 1439/1,34.78,5001.570
-    >>Откройте Сундук Керлониана. Заберите оттуда |T134229:0|t[Рог Пробуждения]
-    .complete 5321,1 -- Horn of Awakening (1)
-    .itemcount 13536,<1 --Horn of Awakening
+--step
+--    .isOnQuest 5321
+--    .goto 1439/1,34.78,5001.570
+--    >>Open |cRXP_PICK_Kerlonian's Chest|r. Loot it for the |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r]
+--    .complete 5321,1 -- Horn of Awakening (1)
 step
     #label Kerlonian
     .goto 1439/1,206.400,4402.500
     >>|cRXP_WARN_Сопроводите Керлониан Вечный Сумрак к его сумке |cRXP_WARN_в Темных берегах|r|r
     .use 13536 >> |cRXP_WARN_Используйте|r |T134229:0|t[Рог Пробуждения] |cRXP_WARN_всякий раз, когда Керлониан Вечный Сумрак засыпает рядом с ним|r
     >>|cRXP_WARN_По возможности избегайте бега по главной дороге. Противники появляются, только если вы на дороге|r
-    .complete 5321,2
+    .complete 5321,1
     .isOnQuest 5321
 step
     #optional
+    #sticky
     .abandon 2138 >> Откажитесь от задания «Избавление от заразы»
     .abandon 1002 >> Откажитесь от задания «Жужжалка 323»
 step
@@ -17025,6 +17195,7 @@ step
     .complete 970,1
     .mob Dark Strand Cultist
     .mob Dark Strand Adept
+    .maxlevel 21
 step
     .goto 1440/1,-102.08,3492.890
     .xp 20-1650 >>Продолжайте убивать Мобы клана Темной Нити, пока не наберёте опыт для 20-го уровня
@@ -17069,11 +17240,18 @@ step
     .target Orendil Broadleaf
     .isQuestTurnedIn 1010
 step
+    .isQuestComplete 970
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Делгрен Очиститель
 	.target Delgren the Purifier
     .goto 1440/1,189.71,3185.77
     .turnin 970 >> Сдайте задание «Башня Алталакса»
-    .accept 973 >> Возьмите задание «Башня Алталакса»
+--    .accept 973 >> Accept The Tower of Althalaxx
+--step
+--    .isQuestTurnedIn 970
+--	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Delgren the Purifier|r
+--	.target Delgren the Purifier
+--    .goto 1440/1,189.71,3185.77
+--    .accept 973 >> Accept The Tower of Althalaxx
 step
     #optional
     .goto 1440/1,-138.99,3806.92
@@ -17107,6 +17285,10 @@ step
     .turnin 1010 >> Сдайте задание «Батранов волос»
     .accept 1020 >> Возьмите задание «Лекарство Орендила»
     .target Orendil Broadleaf
+step
+    #optional
+    #sticky
+    .abandon 970 >>Откажитесь от задания «Башня Алталакса»
 step
     #optional
     #completewith TZS

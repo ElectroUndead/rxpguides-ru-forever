@@ -1050,9 +1050,8 @@ step << !Rogue !Warrior
     #label VendorStep
     .goto 2521,44.72,45.47
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Veena Vericloud::254358.
-    >>|cRXP_BUY_Купите|r |T132815:0|t[Ледяное молоко] |cRXP_BUY_у неё|r << Shaman/Druid/Priest/Warlock/Paladin/Mage
-    >>|cRXP_WARN_Сохраните 2 серебра на заклинания своего класса!|r << Shaman/Druid
-    >>|cRXP_WARN_Сохраните 2 серебра на заклинания своего класса!|r << Mage
+    *|cRXP_BUY_Купите от 5 до 10|r |T132815:0|t[Ледяное молоко] |cRXP_BUY_, если нужно и можете себе позволить|r. << Shaman/Druid/Priest/Warlock/Paladin/Mage
+    *|cRXP_WARN_Сохраните 2 серебра на заклинания своего класса|r. << Shaman/Druid/Mage
     .vendor 254358 >>|cRXP_WARN_Слейте хлам торговцу|r.
     *Don't sell |T133970:0|t[Stringy Meat], |T132832:0|t[Small Eggs], |T133972:0|t[Strider Meat], or |T132889:0|t[Linen Cloth]. << Alliance
     *Don't sell |T132832:0|t[Small Eggs], |T133972:0|t[Strider Meat], or |T132889:0|t[Linen Cloth]. << Horde
@@ -1348,7 +1347,7 @@ step << Druid/Priest/Warlock/Mage
     .subzoneskip 16624,1 -- Shen'dar Village
     .goto 2521,44.72,45.47
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Veena Vericloud::254358.
-    .collect 1179,5 >>|cRXP_BUY_Купите 5|r |T132815:0|t[Ледяное молоко], |cRXP_BUY_или 10, если можете себе позволить|r
+    .collect 1179,5 >>|cRXP_BUY_Купите|r |T132815:0|t[Ледяное молоко] |cRXP_BUY_так, чтобы у вас было не меньше 5|r.
     *Don't sell |T133970:0|t[Stringy Meat], |T132832:0|t[Small Eggs], |T133972:0|t[Strider Meat], or |T132889:0|t[Linen Cloth]. << Alliance
     *Don't sell |T132832:0|t[Small Eggs], |T133972:0|t[Strider Meat], or |T132889:0|t[Linen Cloth]. << Horde
     *|cRXP_WARN_We need them for Cooking later|r.
@@ -1414,7 +1413,7 @@ step << Rogue
     .target Tephri Thriceforged::257421
 step
     .goto 2521,43.850,43.840
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905
     .accept 92553 >>Возьмите задание «Пополнение запасов»
     .addquestitem 6889,92553
     .addquestitem 5469,92553
@@ -1425,7 +1424,7 @@ step -- for people who send the items over
     .isQuestNotComplete 92517 -- The Criminal Element
     .subzoneskip 16624,1 -- Shen'dar Village
     .goto 2521,43.851,43.848
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905
     .turnin 92553 >>Сдайте задание «Пополнение запасов»
     .target Zerril Softbreeze::251905
 step
@@ -1436,7 +1435,7 @@ step
     .itemcount 6889,1 -- Small Egg
     .subzoneskip 16624,1 -- Shen'dar Village
     .goto 2521,43.851,43.848
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905
     .train 2550 >>Изучите |T133971:0|t[Ученик повара]
     .skipgossipid 137551 --Train me.
     .target Zerril Softbreeze::251905
@@ -1632,8 +1631,8 @@ step
     .isOnQuest 94413 << Alliance -- A Magical Affront
     .isQuestNotComplete 94413 << Alliance -- A Magical Affront
     .goto 2521,43.86,43.85
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905 и купите 5 |T134059:0|t[Мягкие специи].
-    .vendor 251905 >>Слейте хлам торговцу
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905.
+    .vendor 251905 >>|cRXP_BUY_Купите|r |T134059:0|t[Мягкие специи] |cRXP_BUY_так, чтобы у вас было не меньше 5|r.
     .collect 2678,5 -- Mild Spices
     *Don't sell |T133970:0|t[Stringy Meat], |T132832:0|t[Small Eggs], |T133972:0|t[Strider Meat], or |T132889:0|t[Linen Cloth]. << Alliance
     *Don't sell |T132832:0|t[Small Eggs], |T133972:0|t[Strider Meat], or |T132889:0|t[Linen Cloth]. << Horde
@@ -1642,7 +1641,7 @@ step
     .skipgossipid 137550
 step
     .goto 2521,43.850,43.840
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905
     .train 2550 >>Изучите |T133971:0|t[Ученик повара]
     .skipgossipid 137551
     .target Zerril Softbreeze::251905
@@ -1653,7 +1652,7 @@ step -- for people who send the items over
     .isQuestComplete 94411 << Horde -- Meddlesome Mages
     .subzoneskip 16624,1 -- Shen'dar Village
     .goto 2521,43.851,43.848
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905
     .turnin 92553 >>Сдайте задание «Пополнение запасов»
     .target Zerril Softbreeze::251905
 step
@@ -2304,6 +2303,14 @@ step
     .turnin 97965 >>Сдайте задание «Туризм 101: первая помощь»
     .target Naleeia Tattermend::257018
 step
+    .train 2366,3 --Herbalism Trained
+    .isQuestComplete 97968 --Camping 101: Herbalism
+    .isQuestComplete 92516 --Hippogryph Harassment
+    .goto 2521,43.0,43.6
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Халасса Лиственный Бриз::257021.
+    .turnin 97968 >>Сдайте задание «Туризм 101: травничество»
+    .target Halassa Fernbreeze::257021
+step
     .train 7411,3 -- Enchanting Trained
     .isQuestComplete 98286 -- Camping 101: Enchanting
     .isQuestComplete 92516 -- Hippogryph Harassment
@@ -2323,8 +2330,8 @@ step
     .isQuestComplete 92516 -- Hippogryph Harassment
     .isQuestComplete 92553 -- Restocking the Larders
     .goto 2521,43.851,43.848
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905 и купите 5 |T134059:0|t[Мягкие специи]
-    .vendor 251905 >>Слейте хлам торговцу
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905.
+    .vendor 251905 >>|cRXP_BUY_Купите|r |T134059:0|t[Мягкие специи] |cRXP_BUY_так, чтобы у вас было не меньше 5|r.
     *Don't sell |T133970:0|t[Stringy Meat], |T132832:0|t[Small Eggs], or |T133972:0|t[Strider Meat]. << Alliance
     *Don't sell |T132832:0|t[Small Eggs] and |T133972:0|t[Strider Meat]. << Horde
     *|cRXP_WARN_We need them for Cooking later|r.
@@ -2335,7 +2342,7 @@ step
     .isQuestComplete 92516 -- Hippogryph Harassment
     .isQuestComplete 92553 -- Restocking the Larders
     .goto 2521,43.851,43.848
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905
     .turnin 92553 >>Сдайте задание «Пополнение запасов»
     .target Zerril Softbreeze::251905
 step
@@ -2343,7 +2350,7 @@ step
     .isQuestComplete 96646 -- Camping 101: Cooking
     .isQuestComplete 92516 -- Hippogryph Harassment
     .goto 2521,43.851,43.848
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905
     .turnin 96646 >>Сдайте задание «Туризм 101: кулинария»
     .target Zerril Softbreeze::251905
 step
@@ -3034,7 +3041,7 @@ step
 --     .isQuestComplete 92550 -- Havoc in the Highlands
 --     .itemcount 4471,<1 -- Flint and Tinder
 --     .goto 2521,43.86,43.85
---     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Zerril Softbreeze::251905|r and buy |T135237:0|t[Flint and Tinder].
+--     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Зеррил Нежный Ветерок::251905|r and buy |T135237:0|t[Flint and Tinder].
 --     *|cRXP_WARN_You will use it with Simple Wood to create Basic Campfires for Cooking later|r.
 --     .collect 4471,1 -- Flint and Tinder
 --     .vendor 251905 >>Vendor Trash
@@ -3047,7 +3054,7 @@ step
 --     .isQuestComplete 92550 -- Havoc in the Highlands
 --     .itemcount 4470,<5 -- Simple Wood
 --     .goto 2521,43.86,43.85
---     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Zerril Softbreeze::251905|r and buy 5 |T135435:0|t[Simple Wood].
+--     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Зеррил Нежный Ветерок::251905|r and buy 5 |T135435:0|t[Simple Wood].
 --     .collect 4470,5 -- Simple Wood
 --     .vendor 251905 >>Vendor Trash
 --     *Don't sell |T133970:0|t[Stringy Meat], |T132832:0|t[Small Eggs], or |T133972:0|t[Strider Meat]. << Alliance
@@ -3059,7 +3066,7 @@ step
 --     .isQuestComplete 92550 -- Havoc in the Highlands
 --     .itemcount 2678,<5 -- Mild Spices
 --     .goto 2521,43.86,43.85
---     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Zerril Softbreeze::251905|r and buy 5 |T134059:0|t[Mild Spices].
+--     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Зеррил Нежный Ветерок::251905|r and buy 5 |T134059:0|t[Mild Spices].
 --     .vendor 251905 >>Vendor Trash
 --     *Don't sell |T133970:0|t[Stringy Meat], |T132832:0|t[Small Eggs], or |T133972:0|t[Strider Meat]. << Alliance
 --     *Don't sell |T132832:0|t[Small Eggs] and |T133972:0|t[Strider Meat]. << Horde
@@ -3069,26 +3076,20 @@ step
 step
     .isQuestComplete 92553 -- Restocking the Larders
     .goto 2521,43.851,43.848
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905
     .turnin 92553 >>Сдайте задание «Пополнение запасов»
     .target Zerril Softbreeze::251905
 step
+    #optional
+    #completewith SkybornePart1End
     .isQuestComplete 92550 -- Havoc in the Highlands
-    .goto 2521,43.86,43.85
-    *|cRXP_WARN_Do not use|r |T132845:0|t[Walk on Air] |cRXP_WARN_during this step|r.
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905.
-    .vendor 251905 >>Слейте хлам торговцу
-    .skipgossipid 137550
-    *Don't sell |T133970:0|t[Stringy Meat], |T132832:0|t[Small Eggs], or |T133972:0|t[Strider Meat]. << Alliance
-    *Don't sell |T132832:0|t[Small Eggs] and |T133972:0|t[Strider Meat]. << Horde
-    *|cRXP_WARN_We need them for Cooking later|r.
-    .target Zerril Softbreeze::251905
+    +|cRXP_WARN_Сохраните|r |T132845:0|t[Хождение по воздуху] |cRXP_WARN_для следующего выхода из деревни Шен'дар|r.
 step
     .train 2550,3 -- Cooking Trained
     .isQuestComplete 96646 -- Camping 101: Cooking
     .isQuestComplete 92550 -- Havoc in the Highlands
     .goto 2521,43.851,43.848
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Zerril Softbreeze::251905
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Зеррил Нежный Ветерок::251905
     .turnin 96646 >>Сдайте задание «Туризм 101: кулинария»
     .target Zerril Softbreeze::251905
 step
@@ -3119,6 +3120,14 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Nasalanna Windsinger::257020
     .turnin 98286 >>Сдайте задание «Туризм 101: наложение чар»
     .target Nasalanna Windsinger::257020
+step
+    .train 2366,3 --Herbalism Trained
+    .isQuestComplete 97968 --Camping 101: Herbalism
+    .isQuestComplete 92550 -- Havoc in the Highlands
+    .goto 2521,43.0,43.6
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Халасса Лиственный Бриз::257021.
+    .turnin 97968 >>Сдайте задание «Туризм 101: травничество»
+    .target Halassa Fernbreeze::257021
 step
     .train 3273,3 -- First Aid Trained
     .itemcount 2589,1 -- Linen Cloth
@@ -3183,7 +3192,6 @@ step
     .turnin 97969 >>Сдайте задание «Туризм 101: кожевничество»
     .target Indari Sunseam::251993
 step
-    .subzoneskip 16624,1 -- Shen'dar Village
     .isQuestComplete 92550 -- Havoc in the Highlands
     .goto 2521,44.71,45.48
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Veena Vericloud::254358
@@ -3382,7 +3390,7 @@ step << Alliance Hunter
     #completewith Deliver the Signet
     .xp <9,1
     .itemcount 277110,1 --Zephrali Bow
-    +|cRXP_WARN_Equip the|r |T7810733:0|t[Zephrali Bow].
+    .equip 18,277110 >>|cRXP_WARN_Наденьте|r |T7810733:0|t[Зефрисский лук].
     .use 277110 --Zephrali Bow
 step << Alliance Warrior/Alliance Paladin
     .xp <9,1
@@ -3405,7 +3413,7 @@ step << Alliance Warrior/Alliance Paladin
     #completewith Deliver the Signet
     .xp <9,1
     .itemcount 277106,1 --Zephrali Smasher
-    +|cRXP_WARN_Equip the|r |T7792097:0|t[Zephrali Smasher].
+    .equip 16,277106 >>|cRXP_WARN_Наденьте|r |T7792097:0|t[Зефрисский сокрушитель].
     .use 277106 --Zephrali Smasher
 step << Alliance Shaman/Alliance Druid
     .xp <9,1
@@ -3424,7 +3432,7 @@ step << Alliance Shaman/Alliance Druid
     #completewith Deliver the Signet
     .xp <9,1
     .itemcount 277109,1 --Zephrali Greatstaff
-    +|cRXP_WARN_Equip the|r |T7798447:0|t[Zephrali Greatstaff].
+    .equip 16,277109 >>|cRXP_WARN_Наденьте|r |T7798447:0|t[Зефрисский большой посох].
     .use 277109 --Zephrali Greatstaff
 step << Alliance Rogue
     .xp <9,1
@@ -3447,7 +3455,7 @@ step << Alliance Rogue
     #completewith Deliver the Signet
     .xp <9,1
     .itemcount 277107,1 --Zephrali Bludgeon
-    +|cRXP_WARN_Equip the|r |T7791298:0|t[Zephrali Bludgeon].
+    .equip 16,277107 >>|cRXP_WARN_Наденьте|r |T7791298:0|t[Зефрисский ослоп].
     .use 277107 --Zephrali Bludgeon
 -- step << Mage/Priest/Warlock
 --     .xp <9,1
@@ -3579,7 +3587,7 @@ step << Alliance
     .cooldown spell,1259416,>0,1 -- Walk on Air
     .goto 2521,66.47,76.68,10,0
     .goto 2521,66.63,79.94
-    .cast 1259416 >>Спрыгните с горы и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до квестодателя.
+    .cast 1259416 >>Спрыгните с дерева и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до квестодателя.
     *|cRXP_WARN_If you time it correctly, you can cancel it midair to land in the building|r
     .usespell 1259416
     .macro Cancel Walk on Air,132845 >>/cancelaura Walk on Air
@@ -3775,7 +3783,7 @@ step << Horde Hunter
     #completewith LeavingValanaarA
     .xp <9,1
     .itemcount 277110,1 --Zephrali Bow
-    +|cRXP_WARN_Equip the|r |T7810733:0|t[Zephrali Bow].
+    .equip 18,277110 >>|cRXP_WARN_Наденьте|r |T7810733:0|t[Зефрисский лук].
     .use 277110 --Zephrali Bow
 step << Horde Warrior
     .xp <9,1
@@ -3797,7 +3805,7 @@ step << Horde Warrior
     #completewith LeavingValanaarA
     .xp <9,1
     .itemcount 277106,1 --Zephrali Smasher
-    +|cRXP_WARN_Equip the|r |T7792097:0|t[Zephrali Smasher].
+    .equip 16,277106 >>|cRXP_WARN_Наденьте|r |T7792097:0|t[Зефрисский сокрушитель].
     .use 277106 --Zephrali Smasher
 step << Horde Shaman/Horde Druid
     .xp <9,1
@@ -3820,7 +3828,7 @@ step << Horde Shaman/Horde Druid
     #completewith LeavingValanaarA
     .xp <9,1
     .itemcount 277109,1 --Zephrali Greatstaff
-    +|cRXP_WARN_Equip the|r |T7798447:0|t[Zephrali Greatstaff].
+    .equip 16,277109 >>|cRXP_WARN_Наденьте|r |T7798447:0|t[Зефрисский большой посох].
     .use 277109 --Zephrali Greatstaff
 step << Horde Rogue
     .xp <9,1
@@ -3842,15 +3850,15 @@ step << Horde Rogue
     #completewith LeavingValanaarA
     .xp <9,1
     .itemcount 277107,1 --Zephrali Bludgeon
-    +|cRXP_WARN_Equip the|r |T7791298:0|t[Zephrali Bludgeon].
+    .equip 16,277107 >>|cRXP_WARN_Наденьте|r |T7791298:0|t[Зефрисский ослоп].
     .use 277107 --Zephrali Bludgeon
-step << Horde
-    .train 2366,3 -- Herbalism Trained
-    .isQuestComplete 97968 -- Camping 101: Herbalism
-    .goto 2521,57.890,75.514
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Syriel Nightrain::254345.
-    .target Syriel Nightrain::254345
-    .turnin 97968 >>Сдайте задание «Туризм 101: травничество»
+-- step << Horde
+--     .train 2366,3 -- Herbalism Trained
+--     .isQuestComplete 97968 -- Camping 101: Herbalism
+--     .goto 2521,57.890,75.514
+--     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Syriel Nightrain::254345|r.
+--     .target Syriel Nightrain::254345
+--     .turnin 97968 >>Turn in Camping 101: Herbalism
 step << Hunter Horde
     .money <0.1345
     .isOnQuest 93735 -- The Broken Construct
@@ -3974,7 +3982,7 @@ step
     #optional
     #completewith WhatIsMyPurposeA
     >>Убейте Ornery Galestriders::251707. Соберите с них |T2066012:0|t[Lowlands Galestrider Tenderloins].
-    *|cRXP_WARN_Be careful: |cRXP_ENEMY_Ornery Galestriders|r use |T132156:0|t[Dust Cloud] to reduce your chance to hit.
+    *|cRXP_WARN_Осторожно:|r |cRXP_ENEMY_Ornery Galestriders|r используют|r |T132156:0|t[Облако пыли] |cRXP_WARN_, снижая ваш шанс попадания.|r
     .complete 92684,1 --7/7 Lowlands Galestrider Tenderloin
     .mob Ornery Galestrider::251707
 step
@@ -4016,7 +4024,7 @@ step
     #optional
     #completewith next
     >>Убейте Ornery Galestriders::251707. Соберите с них |T2066012:0|t[Lowlands Galestrider Tenderloins].
-        *|cRXP_WARN_Be careful: |cRXP_ENEMY_Ornery Galestriders|r use |T132156:0|t[Dust Cloud] to reduce your chance to hit.
+    *|cRXP_WARN_Осторожно:|r |cRXP_ENEMY_Ornery Galestriders|r используют|r |T132156:0|t[Облако пыли] |cRXP_WARN_, снижая ваш шанс попадания.|r
     .complete 92684,1 --7/7 Lowlands Galestrider Tenderloin
     .mob Ornery Galestrider::251707
 step
@@ -4031,7 +4039,7 @@ step
 step
     #label GalestriderTenderloinA
     >>Убейте Ornery Galestriders::251707. Соберите с них |T2066012:0|t[Lowlands Galestrider Tenderloins].
-    *|cRXP_WARN_Be careful: |cRXP_ENEMY_Ornery Galestriders|r use |T132156:0|t[Dust Cloud] to reduce your chance to hit.
+    *|cRXP_WARN_Осторожно:|r |cRXP_ENEMY_Ornery Galestriders|r используют|r |T132156:0|t[Облако пыли] |cRXP_WARN_, снижая ваш шанс попадания.|r
     .complete 92684,1 --7/7 Lowlands Galestrider Tenderloin
     .mob Ornery Galestrider::251707
 step
@@ -4098,43 +4106,43 @@ step << Horde Shaman
     .turnin 97243 >>Сдайте задание «Зов огня»
     .accept 97244 >>Возьмите задание «Зов огня»
     .target Olariaan Swiftburn::268592
--- step << Horde Shaman
---     .isOnQuest 97244
---     .isQuestNotComplete 97244
---     .goto 2521,50.8,89.6
---     .subzone 16593 >>Jump off the cliff
--- step << Horde Shaman
---     #ignorecorpse
---     .isOnQuest 97244
---     .isQuestNotComplete 97244
---     .showwhiledead
---     .goto 2521,54.99,68.14
---     .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to the |cRXP_FRIENDLY_Spirit Healer::6491|r.
---     .skipgossipid 96031
---     .skipgossipid 98031
---     .target Spirit Healer::6491
+step << Horde Shaman
+    .isOnQuest 97244
+    .isQuestNotComplete 97244
+    .goto 2521,50.8,89.6
+    .subzone 16593 >>Спрыгните с утёса
+step << Horde Shaman
+    #ignorecorpse
+    .isOnQuest 97244
+    .isQuestNotComplete 97244
+    .showwhiledead
+    .goto 2521,54.99,68.14
+    .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Целитель душ::6491.
+    .skipgossipid 96031
+    .skipgossipid 98031
+    .target Spirit Healer::6491
 step << Horde Shaman
     .goto 2521,64.380,63.586
     >>Убейте Skypriest Faladiel::268602. Соберите с него |T839910:0|t[Faladiel's Heart].
     .complete 97244,1 --|1/1 Faladiel's Heart
     .mob Skypriest Faladiel::268602
--- step << Horde Shaman
---     #completewith next
---     .isOnQuest 97244
---     .isQuestComplete 97244
---     .goto 2521,62.384,64.393,-1
---     .goto 2521,54.99,68.14,-1
---     +Die and ressurect at the |cRXP_FRIENDLY_Spirit Healer::6491|r.
--- step << Horde Shaman
---     .isOnQuest 97244
---     .isQuestComplete 97244
---     #ignorecorpse
---     .showwhiledead
---     .goto 2521,54.99,68.14
---     .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to the |cRXP_FRIENDLY_Spirit Healer::6491|r.
---     .skipgossipid 96031
---     .skipgossipid 98031
---     .target Spirit Healer::6491
+step << Horde Shaman
+    #completewith next
+    .isOnQuest 97244
+    .isQuestComplete 97244
+    .goto 2521,62.384,64.393,-1
+    .goto 2521,54.99,68.14,-1
+    +Умрите и воскресните у |cRXP_FRIENDLY_Целитель душ::6491|r.
+step << Horde Shaman
+    .isOnQuest 97244
+    .isQuestComplete 97244
+    #ignorecorpse
+    .showwhiledead
+    .goto 2521,54.99,68.14
+    .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Целитель душ::6491.
+    .skipgossipid 96031
+    .skipgossipid 98031
+    .target Spirit Healer::6491
 step << Horde Shaman
     #label CallOfFireB
     .goto 2521,51.241,86.193
@@ -4162,7 +4170,7 @@ step
     >>Убейте Bandit Highwaymen::252820. Соберите с них |T133693:0|t[Blood-Stained Bandit Masks].
     *|cRXP_WARN_Watch for stealthed enemies in the apple orchard|r.
     .complete 92685,1 --7/7 Blood-Stained Bandit Mask
-    .mob Bandit Highwaymen::252820
+    .mob Bandit Highwayman::252820
     .use 263329 << Rogue -- Flutterfly Swatter
 step
     #completewith Bandit Highwaymen
@@ -4180,7 +4188,7 @@ step
     -- .goto 2521,45.760,78.419,35,0
     >>Убейте Bandit Highwaymen::252820. Соберите с них |T133693:0|t[Blood-Stained Bandit Masks].
     .complete 92685,1 --7/7 Blood-Stained Bandit Mask
-    .mob Bandit Highwaymen::252820
+    .mob Bandit Highwayman::252820
 step << Horde
     #loop
     .goto 2521,45.615,72.361,35,0
@@ -4254,12 +4262,22 @@ step << Horde
     .goto 2521,48.445,80.591
     .cast 1259686 >>Используйте |T1029587:0|t[Небесное зрение] для +10% к скорости передвижения.
     .cooldown spell,1259686,>0,1
+step << Horde !Shaman
+    #ignorecorpse
+    .isOnQuest 92703
+    .showwhiledead
+    .goto 2521,48.823,83.150,-1
+    .goto 2521,54.99,68.14,-1
+    .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tУмрите, затем поговорите с |cRXP_FRIENDLY_Целитель душ::6491|r.
+    .skipgossipid 96031
+    .skipgossipid 98031
+    .target Spirit Healer::6491
 
 -- ============================================================================
 -- City: Alliance and Non-Shaman Horde
 -- ============================================================================
 
-step << Alliance/Horde !Shaman
+step << Alliance
     .isQuestAvailable 92703 -- Deliver the News
     .subzoneskip 16638 -- Valanaar
     .hs >>Камень возвращения: Валанаар
@@ -4275,7 +4293,7 @@ step << Alliance/Horde !Shaman
 -- step
 --     .goto 2521,50.33,76.66
 --     .goto 2521,54.13,76.3
-step << Alliance/Horde !Shaman
+step << Alliance/Horde Hunter
     .isQuestAvailable 92703 -- Deliver the News
     -- .subzoneskip 16638,1 -- Valanaar
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Donaal Downbreeze::255940.
@@ -4330,16 +4348,14 @@ step << Horde Shaman
 -- City: Horde Shaman
 -- ============================================================================
 
-
-step << Horde Shaman
-    .isQuestAvailable 98512 -- Al'Aketh Assassins
-    .goto 2521,59.40,75.74
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Falfaan Halfwind::271465.
-    .vendor 271465 >>Слейте хлам торговцу
+step << Horde !Hunter
+    .isOnQuest 92703
+    .goto 2521,58.986,75.460
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Райли Трикованый::257422.
+    .vendor 257422 >>|cRXP_WARN_Слейте хлам торговцу и почините снаряжение, если нужно|r.
     *Don't sell |T132832:0|t[Small Eggs] and |T133972:0|t[Strider Meat].
     *|cRXP_WARN_We need them for Cooking later|r.
-    .target Falfaan Halfwind::271465
-    .skipgossipid 141556
+    .target Railee Thriceforged::257422
 
 
 -- ============================================================================
@@ -4359,9 +4375,9 @@ step
     .target Alvarion Windfield::252448
 step
     #completewith Accept Catching Wind
-    *|cRXP_WARN_Equip the|r |T134435:0|t[Planting Shovel] << Warrior/Shaman/Paladin
-    *|cRXP_WARN_Equip the|r |T133057:0|t[Roofing Hammer] << Druid/Priest
-    *|cRXP_WARN_Equip the|r |T134520:0|t[Trusty Wrench] << Rogue
+    .equip 16,263312 >>|cRXP_WARN_Наденьте|r |T134435:0|t[Сажальная лопата] << Warrior/Shaman/Paladin
+    .equip 16,263314 >>|cRXP_WARN_Наденьте|r |T133057:0|t[Кровельный молоток] << Druid/Priest
+    .equip 16,263313 >>|cRXP_WARN_Наденьте|r |T134520:0|t[Надежный гаечный ключ] << Rogue
     .use 263312 << Warrior/Shaman/Paladin -- Planting Shovel
     .use 263314 << Druid/Priest -- Roofing Hammer
     .use 263313 << Rogue -- Trusty Wrench
@@ -4432,7 +4448,7 @@ step << Warrior/Paladin
     #completewith Learn << Horde
     .xp <9,1
     .itemcount 277106,1 --Zephrali Smasher
-    +|cRXP_WARN_Equip the|r |T7792097:0|t[Zephrali Smasher].
+    .equip 16,277106 >>|cRXP_WARN_Наденьте|r |T7792097:0|t[Зефрисский сокрушитель].
     .use 277106 --Zephrali Smasher
 step << Shaman/Druid
     .xp <9,1
@@ -4455,7 +4471,7 @@ step << Shaman/Druid
     #completewith Learn << Horde
     .xp <9,1
     .itemcount 277109,1 --Zephrali Greatstaff
-    +|cRXP_WARN_Equip the|r |T7798447:0|t[Zephrali Greatstaff].
+    .equip 16,277109 >>|cRXP_WARN_Наденьте|r |T7798447:0|t[Зефрисский большой посох].
     .use 277109 --Zephrali Greatstaff
 step << Rogue
     .money <0.09
@@ -4494,7 +4510,7 @@ step << Rogue
     #completewith Learn << Horde
     .xp <9,1
     .itemcount 277107,1 --Zephrali Bludgeon
-    +|cRXP_WARN_Equip the|r |T7791298:0|t[Zephrali Bludgeon].
+    .equip 16,277107 >>|cRXP_WARN_Наденьте|r |T7791298:0|t[Зефрисский ослоп].
     .use 277107 --Zephrali Bludgeon
 step << Hunter
     .goto 2521,59.55,73.3,25,0
@@ -4532,7 +4548,7 @@ step << Hunter
     #completewith Learn << Horde
     .xp <9,1
     .itemcount 277110,1 --Zephrali Bow
-    +|cRXP_WARN_Equip the|r |T7810733:0|t[Zephrali Bow].
+    .equip 18,277110 >>|cRXP_WARN_Наденьте|r |T7810733:0|t[Зефрисский лук].
     .use 277110 --Zephrali Bow
 step << Horde Druid
     .subzoneskip 16638,1 -- Valanaar
@@ -4713,26 +4729,34 @@ step << Horde Hunter
     .train 2981 >> |cRXP_WARN_Атакуйте мобов им, чтобы выучить|r |T132140:0|t[Царапанье (ранг 2)]
     .link https://www.wow-petopia.com/classic/training.php >> |cRXP_WARN_Нажмите здесь, чтобы узнать больше о дрессировке питомца|r
 	.mob Windsong Crawler::254588
+step << Horde Hunter
+    .isOnQuest 93317
+    .goto 2521,58.986,75.460
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Райли Трикованый::257422.
+    .vendor 257422 >>|cRXP_WARN_Слейте хлам торговцу и почините снаряжение, если нужно|r.
+    *Don't sell |T132832:0|t[Small Eggs] and |T133972:0|t[Strider Meat].
+    *|cRXP_WARN_We need them for Cooking later|r.
+    .target Railee Thriceforged::257422
 
 -- ============================================================================
 -- Level 10+ Deathskip Version
 -- ============================================================================
 
--- step << Alliance
---     .isOnQuest 92840 -- Catching Wind
---     .subzoneskip 16638,1 -- Shen'dar Village
---     .goto 2521,67.41,80.46
---     .subzone 16626 >>Jump off the cliff
--- step << Alliance
---     #ignorecorpse
---     .subzoneskip 16626,1 -- Gustberry Lowlands
---     .isOnQuest 92840 -- Catching Wind
---     .showwhiledead
---     .goto 2521,54.99,68.14
---     .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to the |cRXP_FRIENDLY_Spirit Healer::6491|r.
---     .skipgossipid 96031
---     .skipgossipid 98031
---     .target Spirit Healer::6491
+step << Alliance
+    .isOnQuest 92840 -- Catching Wind
+    .subzoneskip 16638,1 -- Shen'dar Village
+    .goto 2521,67.41,80.46
+    .subzone 16626 >>Спрыгните с утёса
+step << Alliance
+    #ignorecorpse
+    .subzoneskip 16626,1 -- Gustberry Lowlands
+    .isOnQuest 92840 -- Catching Wind
+    .showwhiledead
+    .goto 2521,54.99,68.14
+    .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Целитель душ::6491.
+    .skipgossipid 96031
+    .skipgossipid 98031
+    .target Spirit Healer::6491
 step << Alliance !Hunter
     #completewith Protect the Index
     >>Убейте Windsong Crawlers::254588. Соберите с них |T133972:0|t[Windsong Crawler Meat].
@@ -4850,13 +4874,13 @@ step << Alliance Hunter
     .turnin 94979 >>Сдайте задание «Приручение зверя»
     .accept 94013 >>Возьмите задание «Приручение зверя»
     .target Quel'ana Quickgale::252389
-step << Alliance Hunter
-    .train 2366,3 -- Herbalism Trained
-    .isQuestComplete 97968 -- Camping 101: Herbalism
-    .goto 2521,57.890,75.514
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Syriel Nightrain::254345.
-    .turnin 97968 >>Сдайте задание «Туризм 101: травничество»
-    .target Syriel Nightrain::254345
+-- step << Alliance Hunter
+--     .train 2366,3 -- Herbalism Trained
+--     .isQuestComplete 97968 -- Camping 101: Herbalism
+--     .goto 2521,57.890,75.514
+--     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Syriel Nightrain::254345|r.
+--     .turnin 97968 >>Turn in Camping 101: Herbalism
+--     .target Syriel Nightrain::254345
 step << Alliance Hunter
     #optional
     #completewith next
@@ -4940,13 +4964,13 @@ step << Mage
     >>Убейте Skyhoppers::251314.
     .complete 93949,1 --|8/8 Enchanted Skyhopper Exterminated
     .mob Skyhopper::251314
-step << Alliance !Hunter
-    .train 2366,3 -- Herbalism Trained
-    .isQuestComplete 97968 -- Camping 101: Herbalism
-    .goto 2521,57.890,75.514
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Syriel Nightrain::254345.
-    .turnin 97968 >>Сдайте задание «Туризм 101: травничество»
-    .target Syriel Nightrain::254345
+-- step << Alliance !Hunter
+--     .train 2366,3 -- Herbalism Trained
+--     .isQuestComplete 97968 -- Camping 101: Herbalism
+--     .goto 2521,57.890,75.514
+--     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Syriel Nightrain::254345|r.
+--     .turnin 97968 >>Turn in Camping 101: Herbalism
+--     .target Syriel Nightrain::254345
 step << Alliance !Mage/Alliance !Hunter
     #loop
     .goto 2521,58.85,75.49,30,0
@@ -5051,7 +5075,7 @@ step << Horde Druid
 step << Horde Druid
     .isOnQuest 94638 -- Strength and Mercy
     .cooldown spell,1259686,>0,1 -- Skysight
-    .goto 2521,46.597,38.121
+    .goto 2521,69.782,61.609
     .cast 1259686 >>Используйте |T1029587:0|t[Небесное зрение] для +10% к скорости передвижения.
 step << Horde Druid
     #completewith next
@@ -5075,13 +5099,12 @@ step << Horde
     *|cRXP_WARN_Be careful: |cRXP_ENEMY_Al'Aketh Assassins|r use|r |T132357:0|t[Slam] |cRXP_WARN_to knock you down and|r |T136189:0|t[Sinister Strike] |cRXP_WARN_alongside their melee attacks|r.
     .complete 98512,1 --10/10 Al'Aketh Assassin slain
     .mob Al'Aketh Assassin::254626
-step << Horde !Druid
+step << Horde
     .goto 2521,56.80,61.10
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Fendaal Windstone::273017.
     .turnin 98512 >>Сдайте задание «Al'Aketh Assassins»
     .target Fendaal Windstone::273017
 step << Horde Druid
-    .goto 2521,56.80,61.10,25,0
     .goto 2521,54.284,65.803
     >>Убейте Ur'endra::258443 в пещере.
     .complete 94638,1 --|1/1 Ur'endra slain
@@ -5118,11 +5141,6 @@ step << Horde
     >>|TInterface/cursor/crosshair/interact.blp:20|tНажмите на |cRXP_PICK_Части конструкции|r.
     .complete 93737,3 --|1/1 Obtain Enchanted Gyrozephyr from Windsong Lake
     .mob Windsong Crawler::254588
-step << Horde Druid
-    .goto 2521,56.80,61.10
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Fendaal Windstone::273017.
-    .turnin 98512 >>Сдайте задание «Al'Aketh Assassins»
-    .target Fendaal Windstone::273017
 step << Horde Druid
     .isOnQuest 94638 -- Strength and Mercy
     .cooldown spell,1259416,>0,1 -- Walk on Air
@@ -5204,7 +5222,7 @@ step << Alliance !Druid
     .cooldown spell,1259416,>0,1 -- Walk on Air
     .goto 2521,66.47,76.64,10,0
     .goto 2521,65.36,71.79
-    .cast 1259416 >>Спрыгните с горы и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до точки на карте.
+    .cast 1259416 >>Спрыгните с дерева и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до точки на карте.
     .usespell 1259416
 step << Alliance
     .goto 2521,65.956,74.309
@@ -5441,7 +5459,7 @@ step << Alliance
     .goto 2521,66.47,76.61,8,0
     .goto 2521,66.31,76.18,15,0
     .goto 2521,63.14,76.9
-    .cast 1259416 >>Спрыгните с горы и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до точки на карте.
+    .cast 1259416 >>Спрыгните с дерева и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до точки на карте.
     .usespell 1259416
 step << Alliance
     .subzoneskip 16638,1 -- Valanaar
@@ -5477,7 +5495,7 @@ step << Hunter Alliance
     #completewith secluded house
     .xp <9,1
     .itemcount 277110,1 --Zephrali Bow
-    +|cRXP_WARN_Equip the|r |T7810733:0|t[Zephrali Bow].
+    .equip 18,277110 >>|cRXP_WARN_Наденьте|r |T7810733:0|t[Зефрисский лук].
     .use 277110 --Zephrali Bow
 step << Warrior Alliance/Paladin Alliance
     .xp <9,1
@@ -5500,7 +5518,7 @@ step << Warrior Alliance/Paladin Alliance
     #completewith secluded house
     .xp <9,1
     .itemcount 277106,1 --Zephrali Smasher
-    +|cRXP_WARN_Equip the|r |T7792097:0|t[Zephrali Smasher].
+    .equip 16,277106 >>|cRXP_WARN_Наденьте|r |T7792097:0|t[Зефрисский сокрушитель].
     .use 277106 --Zephrali Smasher
 step << Rogue Alliance
     .xp <9,1
@@ -5523,7 +5541,7 @@ step << Rogue Alliance
     #completewith secluded house
     .xp <9,1
     .itemcount 277107,1 --Zephrali Bludgeon
-    +|cRXP_WARN_Equip the|r |T7791298:0|t[Zephrali Bludgeon].
+    .equip 16,277107 >>|cRXP_WARN_Наденьте|r |T7791298:0|t[Зефрисский ослоп].
     .use 277107 --Zephrali Bludgeon
 -- step << Alliance
 --     .subzoneskip 16638,1 -- Valanaar
@@ -5625,13 +5643,7 @@ step << Rogue Alliance
 --     *|cRXP_WARN_We need them for Cooking later|r.
 --     .skipgossipid 141556
 --     .target Falfaan Halfwind::271465
--- step << Alliance
---     .isNotOnQuest 98512 --Al'Aketh Assassins
---     .isQuestAvailable 98512 --Al'Aketh Assassins
---     .goto 2521,66.49,76.65,8,0
---     .goto 2521,68.84,78.42,-1
---     .goto 2521,60.74,78.02,-1
---     .subzone 16626 >>Jump off the cliff
+
 -- step << Alliance Paladin/Alliance Priest/Alliance Warlock/Alliance Mage/Alliance Rogue
 --     #optional
 --     #completewith Al'Aketh Assassins Equip Reminder
@@ -5641,17 +5653,24 @@ step << Rogue Alliance
 --     .use 257345 << Paladin -- Honed Greathammer
 --     .use 257343 << Priest/Warlock/Mage -- Balanced Quarterstaff
 --     .use 257346 << Rogue -- Quickblade's Dagger
--- step << Alliance
---     #ignorecorpse
---     .subzoneskip 16626,1 -- Gustberry Lowlands
---     .isNotOnQuest 98512 --Al'Aketh Assassins
---     .isQuestAvailable 98512 --Al'Aketh Assassins
---     .showwhiledead
---     .goto 2521,54.99,68.14
---     .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to the |cRXP_FRIENDLY_Spirit Healer::6491|r.
---     .skipgossipid 96031
---     .skipgossipid 98031
---     .target Spirit Healer::6491
+step << Alliance
+    .isNotOnQuest 98512 --Al'Aketh Assassins
+    .isQuestAvailable 98512 --Al'Aketh Assassins
+    -- .goto 2521,66.49,76.65,8,0
+    .goto 2521,68.84,78.42,-1
+    .goto 2521,60.74,78.02,-1
+    .subzone 16626 >>Спрыгните с утёса
+step << Alliance
+    #ignorecorpse
+    .subzoneskip 16626,1 -- Gustberry Lowlands
+    .isNotOnQuest 98512 --Al'Aketh Assassins
+    .isQuestAvailable 98512 --Al'Aketh Assassins
+    .showwhiledead
+    .goto 2521,54.99,68.14
+    .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Целитель душ::6491.
+    .skipgossipid 96031
+    .skipgossipid 98031
+    .target Spirit Healer::6491
 step << Alliance
     #label Al'Aketh Assassins Equip Reminder
     .goto 2521,56.81,61.11
@@ -5833,7 +5852,8 @@ step << Alliance
     .goto 2521,58.81,43.57,40 >>Перейдите мост.
 step << Horde Druid
     #completewith next
-    .goto 2521,56.80,61.10,25 >>Обойдите гору.
+    .goto 2521,59.414,66.946,25,0
+    .goto 2521,58.920,55.010,30,0 >>Обойдите гору.
 step
     #label Learn
     .goto 2521,53.95,38.90
@@ -6035,7 +6055,6 @@ step
     #hidewindow
     #completewith ToHermit << Alliance
     #completewith ForestHollowsA << Horde
-    #loop
     .goto 2521,62.83,38.25,35,0
     .goto 2521,62.08,36.7,35,0
     .goto 2521,61.17,35.44,35,0
@@ -6202,6 +6221,12 @@ step
     .turnin 93165,2 >>Сдайте задание «Милосердие не услышано» << Mage/Priest/Warlock
     .turnin 93165,3 >>Сдайте задание «Милосердие не услышано» << Warrior/Paladin
     .target Vayn Moongaze::254151
+step << Alliance
+    .goto 2521,63.80,36.00
+    .itemcount 265476,1
+    >>Используйте |T134332:0|t[Разорванное послание] в сумке, чтобы начать задание.
+    .accept 94490 >>Возьмите задание «Разорванное послание»
+    .use 265476 -- Ripped Missive
 step
     .goto 2521,63.93,33.76,20,0
     .goto 2521,63.69,32.49,20,0
@@ -6463,7 +6488,7 @@ step << Alliance
     .cooldown spell,1259416,>0,1 -- Walk on Air
     .goto 2521,66.49,76.64,8,0
     .goto 2521,63.33,78.16
-    .cast 1259416 >>Спрыгните с горы и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до точки на карте.
+    .cast 1259416 >>Спрыгните с дерева и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до точки на карте.
     .usespell 1259416
 step << Alliance
     .goto 2521,63.33,78.16,30,0
@@ -6552,7 +6577,7 @@ step << Alliance
     .goto 2521,66.49,76.64,8,0
     .goto 2521,66.39,76.26,10,0
     .goto 2521,63.9,74.16
-    .cast 1259416 >>Спрыгните с горы и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до точки на карте.
+    .cast 1259416 >>Спрыгните с дерева и используйте |T132845:0|t[Хождение по воздуху], чтобы долететь до точки на карте.
     .usespell 1259416
 step << Alliance
     .subzoneskip 16638,1 -- Valanaar
@@ -6902,10 +6927,10 @@ step << Alliance
     -- .turnin -94946 >>Turn in The Magical City of Dalaran
     .accept 94947 >>Возьмите задание «Добро пожаловать в Азерот»
 step << Alliance Druid
-    .goto 1416/0,385.700,385.400
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Верховный маг Ансарем Руноплет::2543.
+    .goto 1416/0,455.400,444.700
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Альфина Ночной Взор.
     .accept 94912 >>Возьмите задание «Дитя природы»
-    .target Archmage Ansirem Runeweaver::2543
+    .target Alfina Nightgaze
 step << Alliance
     .goto 1416/0,445.93,450.00
     >>|TInterface/cursor/crosshair/interact.blp:20|tНажмите на |cRXP_PICK_Портал|r
@@ -7182,13 +7207,13 @@ step << Horde
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Riaani Nightwind::256083.
     .accept 93738 >>Возьмите задание «Сломанный голем»
     .target Riaani Nightwind::256083
--- step << Horde
---     .goto 2521,58.986,75.460
---     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Railee Thriceforged::257422|r.
---     .vendor 257422 >>Vendor trash.
---     *Don't sell |T132832:0|t[Small Eggs] and |T133972:0|t[Strider Meat].
---     *|cRXP_WARN_We need them for Cooking later|r.
---     .target Railee Thriceforged::257422
+step << Horde
+    .goto 2521,58.986,75.460
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Райли Трикованый::257422.
+    .vendor 257422 >>|cRXP_WARN_Слейте хлам торговцу и почините снаряжение, если нужно|r.
+    *Don't sell |T132832:0|t[Small Eggs] and |T133972:0|t[Strider Meat].
+    *|cRXP_WARN_We need them for Cooking later|r.
+    .target Railee Thriceforged::257422
 step << Horde
     #optional
     .isQuestComplete 93736 -- Unwelcome Spirits
@@ -7228,14 +7253,20 @@ step << Horde
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Alaana Stormwalker::259119.
     .accept 95350 >>Возьмите задание «Добро пожаловать в Азерот»
     .target Alaana Stormwalker::259119
--- step << Horde
---     .isOnQuest 95350
---     -- .subzoneskip 17045,1 -- Skywatcher Plateau
---     .goto 1412/1,323.300,-731.200
---     .deathskip >>Jump to die and ress at the |cRXP_PICK_Spirit Healer|r.
---     .skipgossipid 96031
---     .skipgossipid 98031
---     .target Spirit Healer::6491
+step << Horde
+    #ignorecorpse
+    .isOnQuest 95350
+    .subzoneskip 17045,1 -- Skywatcher Plateau
+    .goto 1412/1,323.300,-731.200
+    .subzone 1638 >>Спрыгните с обрыва.
+step << Horde
+    .isOnQuest 95350
+    .subzoneskip 1638,1
+    .goto 1456/1,-74.900,-981.700
+    .deathskip >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Целитель душ::6491.
+    .skipgossipid 96031
+    .skipgossipid 98031
+    .target Spirit Healer::6491
 step << Horde Druid Skyborne
     #completewith ChildOfNatureC
     #label ChildOfNatureA
@@ -7614,19 +7645,19 @@ RXPGuides.RegisterGuide([[
 #subgroup 15-30
 << Alliance
 #name 01. Hall of Thanes
-#displayname 1. Зал Тейнов
+#displayname 1. Чертоги танов
 step
 #completewith OII
 .zone Dun Morogh >> Отправляйтесь в Дун Морог
 step
 .goto 1426/0,-1394.24,-5797.83
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
 .accept 96392 >> Возьмите задание «Стража Фарсена»
 .target Earthseer Farsen
 step
 .isOnQuest 96392
 .goto 1426/0,-1394.24,-5797.83
-.gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Earthseer Farsen|r, чтобы увидеть его дальнее зрение
+.gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Землевидец Фарсен|r, чтобы увидеть его дальнее зрение
 >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
 .target Earthseer Farsen
 step
@@ -7634,21 +7665,21 @@ step
 .aura -1293681 >> |cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
 step
 .goto 1426/0,-1394.24,-5797.83
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
 >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
 .complete 96392,1 
 .skipgossip
 .target Earthseer Farsen
 step
 .goto 1426/0,-1394.24,-5797.83
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
 >>|cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
 .turnin 96392 >> Сдайте задание «Стража Фарсена»
 .target Earthseer Farsen
 step
 .goto 1426/0,-2009.87,-5860.22,40,0
 .goto 1426/0,-2034.49,-5922.60
->>Убейте Dark Iron Spies. Соберите с них |T237385:0|t[Dark Iron Map]
+>>Убейте Шпионы из клана Черного Железа. Соберите с них |T237385:0|t[Карта клана Черного Железа]
 .use 274268 >>|cRXP_WARN_Используйте|r |T237385:0|t[|cRXP_LOOT_Карту Темного Железа|r], |cRXP_WARN_чтобы начать задание|r
 .collect 274268,1,96391,1 
 .accept 96391 >> Возьмите задание «Подземная карта»
@@ -7656,7 +7687,7 @@ step
 step
 #label OII
 .goto 1426/0,-1394.24,-5797.83
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
 .turnin 96391 >> Сдайте задание «Подземная карта»
 .accept 96393 >> Возьмите задание «Вторжение в Старый Стальгорн»
 .target Earthseer Farsen
@@ -7664,12 +7695,12 @@ step
 #optional
 .isQuestComplete 96390
 .goto 1426/0,-1394.24,-5797.83
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
 .turnin 96390 >> Сдайте задание «Пресеките в зародыше»
 .target Earthseer Farsen
 step
 #completewith EnterHoT
-+|cRXP_WARN_Start looking for a group for the Hall of Thanes|r
++|cRXP_WARN_Начните искать группу в Чертоги танов|r
 step
 #optional
 #label InIronforge
@@ -7682,10 +7713,10 @@ step
 .goto 1455/0,-1081.900,-4850.100,10,0
 .goto 1455/0,-1082.800,-4886.000,10,0
 .goto 1455/0,-1087.700,-4821.900,10,0
-.goto 1455/0,-1010.300,-4850.900,10 >> Спуститесь в Старый Стальгорн через комнату King Magni's
+.goto 1455/0,-1010.300,-4850.900,10 >> Спуститесь в Старый Стальгорн через комнату Короля Магни
 step
 .goto 1455/0,-971.800,-4820.700
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Afadra Dunwall
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Афадра Серостен
 .accept 96394 >> Возьмите задание «Неупокоенные мертвецы»
 .target Afadra Dunwall
 step
@@ -7695,43 +7726,43 @@ step
 .goto 1455/0,-988.900,-4854.400,10 >> |cRXP_WARN_Спрыгните на пандус ниже|r
 step
 .goto 1455/0,-968.200,-4803.700
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Thom Filch
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Том Стаск
 .accept 96403 >> Возьмите задание «Важные реликвии»
 .target Thom Filch
 step
 #label EnterHoT
 .goto 1455/0,-933.200,-4821.900
-.subzone 16919 >> Войдите в Зал Тейнов
+.subzone 16919 >> Войдите в Чертоги танов
 step
 #completewith FaldrimAnvilmar
->>Обыщите Dwarven Heirlooms на земле в Зале Тейнов
+>>Обыщите дворфийские фамильные реликвии на земле в Чертогах танов
 >>|cRXP_WARN_В конце подземелья их тоже можно собрать много|r
 .complete 96403,1 
 step
 #completewith FaldrimAnvilmar
->>Убейте Enraged Apparitions и Tormented Souls
+>>Убейте разъярённые тени и замученные души
 .complete 96394,1 
 .mob +Enraged Apparition slain (15)
 .complete 96394,2 
 .mob +Tormented Soul slain (10)
 step
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ghostly Attendant
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Призрачная слуга
 .accept 96395 >> Возьмите задание «Древняя вражда»
 .target Ghostly Attendant
 step
 #label FaldrimAnvilmar
->>Убейте Faldrim Anvilmar
+>>Убейте Фалдрим Старая Наковальня
 .complete 96395,1 
 .mob Faldrim Anvilmar
 step
 #completewith next
-+|cRXP_WARN_Return to the|r |cRXP_FRIENDLY_Ghostly Attendant|r
++|cRXP_WARN_Вернитесь к|r |cRXP_FRIENDLY_Призрачная слуга|r
 step
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ghostly Attendant
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Призрачная слуга
 .turnin 96395 >> Сдайте задание «Древняя вражда»
 .target Ghostly Attendant
 step
->>Убейте Enraged Apparitions и Tormented Souls
+>>Убейте разъярённые тени и замученные души
 >>|cRXP_WARN_Сделайте это сейчас, потому что позже может не быть возможности|r
 .complete 96394,1 
 .mob +Enraged Apparition slain (15)
@@ -7739,11 +7770,11 @@ step
 .mob +Tormented Soul slain (10)
 step
 #completewith ToU
->>Обыщите Dwarven Heirlooms на земле в Зале Тейнов
+>>Обыщите дворфийские фамильные реликвии на земле в Чертогах танов
 >>|cRXP_WARN_В конце подземелья их тоже можно собрать много|r
 .complete 96403,1 
 step
->>Убейте Durgen Dirgehammer. Соберите с него Durgen Dirgehammer's Head
+>>Убейте Дарген Сокрушающий Молот. Соберите с него Голова Даргена Сокрушающий Молот
 .complete 96393,1 
 .mob Durgen Dirgehammer
 step
@@ -7751,14 +7782,14 @@ step
 >>Нажмите на |cRXP_PICK_Договор о взаимопонимании|r
 .accept 98423 >> Возьмите задание «Договор о взаимопонимании»
 step
->>Обыщите Dwarven Heirlooms на земле в Зале Тейнов
+>>Обыщите дворфийские фамильные реликвии на земле в Чертогах танов
 .complete 96403,1 
 step
-.zone Ironforge >> |cRXP_WARN_Выйдите из Зала Тейнов. Быстрее всего — бежать прямо по коридору из зала финального босса|r
+.zone Ironforge >> |cRXP_WARN_Выйдите из Чертогов танов. Быстрее всего — бежать прямо по коридору из зала финального босса|r
 .subzoneskip 16919,1
 step
 .goto 1455/0,-968.200,-4803.700
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Thom Filch
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Том Стаск
 .turnin 96403 >> Сдайте задание «Важные реликвии»
 .target Thom Filch
 step
@@ -7769,10 +7800,10 @@ step
 .goto 1455/0,-993.500,-4817.600,10,0
 .goto 1455/0,-983.700,-4847.800,10,0
 .goto 1455/0,-1022.000,-4842.100,10,0
-.goto 1455/0,-994.000,-4843.100,10 >> Вернитесь к |cRXP_FRIENDLY_Afadra Dunwall|r наверху пандуса
+.goto 1455/0,-994.000,-4843.100,10 >> Вернитесь к |cRXP_FRIENDLY_Афадра Серостен|r наверху пандуса
 step
 .goto 1455/0,-971.800,-4820.700
->>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Afadra Dunwall
+>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Афадра Серостен
 .turnin 96394 >> Сдайте задание «Неупокоенные мертвецы»
 .target Afadra Dunwall
 step
@@ -7788,7 +7819,7 @@ step
 .turnin 98423 >> Сдайте задание «Договор о взаимопонимании»
 .target King Magni Bronzebeard
 step
-+|cRXP_WARN_You have completed the Hall of Thanes quest guide. Please select a new guide|r
++|cRXP_WARN_Вы прошли гайд по заданиям «Чертоги танов». Выберите новый гайд|r
 ]])
 RXPGuides.RegisterGuide([[
 #forever
@@ -11763,7 +11794,7 @@ step
 step
 #completewith FannyPack
 .isOnQuest 4286
->>Убейте Dwarves в Глубинах Чёрной горы. Соберите с них Dark Iron Fanny Packs
+>>Убейте дворфов из клана Черного Железа в Глубинах Чёрной горы. Соберите с них поясные сумки дворфов Черного Железа
 .complete 4286,1 
 step
 .isOnQuest 4341
@@ -19611,7 +19642,7 @@ step
 .goto 1437/0,-2946.51,-2871.98,40,0
 .goto 1437/0,-2871.25,-2819.06,40,0
 .goto 1437/0,-2973.39,-2930.97,40,0
->>Убейте Dark Iron Dwarves, Dark Iron Tunnelers, Dark Iron Saboteurs и Dark Iron Demolitionists
+>>Убейте дворфов, проходчиков, саботажников и подрывников из клана Черного Железа
 >>Обыщите Stolen Explosives на земле
 >>|cRXP_ENEMY_Диверсанты Темного Железа|r |cRXP_WARN_применяют|r |T135826:0|t[Взрыв сапёра] |cRXP_WARN_при смерти, нанося урон огнём вблизи|r
 >>|cRXP_ENEMY_Подрывники Темного Железа|r |cRXP_WARN_постоянно бросают|r |T135826:0|t[Бомбы] |cRXP_WARN_с дистанции|r
@@ -19643,7 +19674,7 @@ step
 .goto 1437/0,-2973.39,-2930.97,40,0
 .goto 1437/0,-2946.51,-2871.98,40,0
 .goto 1437/0,-2871.25,-2819.06,40,0
->>Убейте Dark Iron Dwarves, Dark Iron Tunnelers, Dark Iron Saboteurs и Dark Iron Demolitionists
+>>Убейте дворфов, проходчиков, саботажников и подрывников из клана Черного Железа
 >>Обыщите Stolen Explosives на земле
 >>|cRXP_ENEMY_Диверсанты Темного Железа|r |cRXP_WARN_применяют|r |T135826:0|t[Взрыв сапёра] |cRXP_WARN_при смерти, нанося урон огнём вблизи|r
 >>|cRXP_ENEMY_Подрывники Темного Железа|r |cRXP_WARN_постоянно бросают|r |T135826:0|t[Бомбы] |cRXP_WARN_с дистанции|r

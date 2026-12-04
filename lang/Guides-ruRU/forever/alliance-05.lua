@@ -9557,7 +9557,7 @@ step
     .goto 1438/1,926.08,10773.42,25 >> Войдите в Пещеру Тенеткани
 step
     .goto 1438/1,912.33,10935.30
-    >>Убейте |cRXP_ENEMY_Githyiss the Злоб|r, забери его добычу за |T134298:0|t[|cRXP_LOOT_Fang|r].
+    >>Убейте |cRXP_ENEMY_Гитьис Зловещая|r и заберите с неё |T134298:0|t[|cRXP_LOOT_Клык Гитьис|r]
     >>Забирайте |cRXP_LOOT_Webwood Egg|r на земле в глубине пещеры
     .collect 277190,1 --Fang of Githyiss (x1)
     .complete 917,1 --Collect Webwood Egg (x1)
@@ -9982,7 +9982,7 @@ step
 step
     .goto 1438/1,351.23,9806.54
     >>Откройте |cRXP_PICK_Сундук Марвона|r. Заберите из него |cRXP_LOOT_Каменный круг|r
-    >>|cRXP_WARN_Попробуйте закончить|r грабить |cRXP_LOOT_Owl Feathers|r на совах рядом с фурлбогами
+    >>|cRXP_WARN_Постарайтесь добить|r сбор |cRXP_LOOT_Перья островной совы|r с сов рядом с фурболгами
     .complete 488,2 --Collect Strigid Owl Feather (x3)
     .disablecheckbox
     .complete 2438,1 --Collect Emerald Dreamcatcher (x1)
@@ -14674,15 +14674,11 @@ step << skip
     .target Spirit Healer
 -- .subzoneskip 108
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Налпак и Эбру << !Hunter
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ретиль Страж Природы << Hunter
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Гриан Камнегрив
     .turnin 109 >> Сдайте задание «Доклад Гриану Камнегриву»
     .accept 12 >> Возьмите задание «Народное ополчение» << !Hunter
     .goto 1436/0,1045.22,-10508.800
-    .target +Gryan Stoutmantle
-    .accept 102 >> Возьмите задание «Патрулирование Западного Края» << !Hunter
-    .goto 1436/0,1041.93,-10511.20 << !Hunter
-    .target +Captain Danuvin << !Hunter
+    .target Gryan Stoutmantle
 step << Human
     #optional
     .goto 1436/0,1055.27,-10128.70
@@ -14750,15 +14746,15 @@ step
     #optional << Warlock/Mage/Warrior/Rogue
     .goto 1453/0,613.0,-8796.03
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ву Пинг
-    .trainer >>Тренировать 1 мечи и посохи << Warlock/Mage
-    .trainer >>Тренировать 1 мечи << Rogue
+    .trainer >>Изучите одноручные мечи и посохи << Warlock
+    .trainer >>Изучите одноручные мечи << Rogue/Mage
     .trainer >>Поездные штыки << Priest
     .trainer >>Обучить 2 ч. владению мечом << Warrior/Paladin
     .target Woo Ping
     .money <0.2 << Warlock/Mage
     .money <0.3 << Warrior
     .money <0.55 << Rogue
-step << Warlock/Mage
+step << Warlock
     .goto 1453/0,613.0,-8796.03
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ву Пинг
     .trainer >>Шестерни часового механизма
@@ -15323,7 +15319,7 @@ step
     .target Monty
 step
     #xprate <1.59
-    >>|cRXP_WARN_Используйте|r |T133942:0|t[Флейта крысолова] |cRXP_WARN на |cRXP_ENEMY_Подземная крыса|r внутри Deeprun Tram|r
+    >>|cRXP_WARN_Используйте|r |T133942:0|t[Флейта крысолова] |cRXP_WARN на |cRXP_ENEMY_Подземная крыса|r внутри Подземного трамвая|r
     .complete 6661,1 --Rats Captured (x5)
     .use 17117
     .mob Deeprun Rat
@@ -15588,14 +15584,14 @@ step
 step
     #label QuarryStart
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .turnin -96408 >> Сдайте задание «A Visitor to Dun Morogh»
     .accept 96392 >> Возьмите задание «Стража Фарсена»
     .target Earthseer Farsen
 step
     .isOnQuest 96392
     .goto 1426/0,-1394.24,-5797.83
-    .gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Earthseer Farsen|r, чтобы увидеть его дальнее зрение
+    .gossipoption 139831 >> Поговорите с |cRXP_FRIENDLY_Землевидец Фарсен|r, чтобы увидеть его дальнее зрение
     >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
     .target Earthseer Farsen
 step
@@ -15603,14 +15599,14 @@ step
     .aura -1293681 >> |cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
 step << skip
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     >>|cRXP_WARN_Дальнее зрение можно отменить, когда цель выполнится|r
     .complete 96392,1 -- Use Farsen's Farsight
     .skipgossip
     .target Earthseer Farsen
 step
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     >>|cRXP_WARN_Нажмите ESC, чтобы отменить Дальнее зрение|r
     .turnin 96392 >> Сдайте задание «Стража Фарсена»
     .accept 96390 >> Возьмите задание «Nip 'Em in the Bud»
@@ -15740,7 +15736,7 @@ step
 step
     #label OII
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Earthseer Farsen
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Землевидец Фарсен
     .turnin 96390 >> Сдайте задание «Пресеките в зародыше»
     .turnin 96391 >> Сдайте задание «Подземная карта»
     .accept 96393 >> Возьмите задание «Вторжение в Старый Стальгорн»
