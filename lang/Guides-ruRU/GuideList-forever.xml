@@ -8,5 +8,8 @@
 	<Script file="forever\alliance-04.lua"/>
 	<Script file="forever\alliance-05.lua"/>
 	<Script file="forever\alliance-06.lua"/>
+	<Script file="forever\Alliance-Mage-1-12.lua"/>
+	<Script file="forever\Alliance-Mage-12-21.lua"/>
+	<Script file="forever\Alliance-ADV-AoE-Mage-1-22.lua"/>
 
 </Ui>

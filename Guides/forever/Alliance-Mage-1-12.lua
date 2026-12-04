@@ -5,7 +5,7 @@ local L = GetLocale() if L and RXP.enabledLocale[L] then return end
 RXPGuides.RegisterGuide([[
 #forever
 #disabledungeons
-<< Human Mage
+<< Human Mage !ruRU
 #name 1-10 Elwynn Forest Mage AoE
 #version 1
 #group RestedXP Alliance Mage
@@ -813,7 +813,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #disabledungeons
-<< Gnome Mage
+<< Gnome Mage !ruRU
 #name 1-10 Dun Morogh Mage AoE
 #version 1
 #group RestedXP Alliance Mage
@@ -1464,7 +1464,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #disabledungeons
-<< Alliance Mage
+<< Alliance Mage !ruRU
 #name 10-12 Loch Modan Mage AoE
 #version 1
 #group RestedXP Alliance Mage
