@@ -1323,7 +1323,7 @@ step
 .goto 1455/0,-997.43,-4886.70
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: |cRXP_FRIENDLY_Бейль Каменная Мантия|r
 .bankwithdraw 10819,9328,9330 >> Снимите в банке следующие предметы:
->>|T132927:0|t[Wildkin Перо]
+>>|T132927:0|t[Перо дикого совуха]
 >>|T134442:0|t[Супер Снаппер FX]
 >>|T134300:0|t[Снимок Gammerita]
 .target Bailey Stonemantle
@@ -2553,7 +2553,7 @@ step
 #era/som
 #completewith Turnin978
 .isQuestComplete 978
-+If you have completed Moontouched Wildkin, fly to Teldrassil now and turn it in, otherwise abandon the quest. You will complete it later
++Если вы уже выполнили «Осененные луной дикие совухи», летите в Тельдрассил и сдайте задание; иначе отмените его — вернётесь позже
 step
 .dungeon Mara
 #era/som

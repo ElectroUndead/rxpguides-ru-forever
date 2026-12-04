@@ -408,7 +408,7 @@ step
 .goto 1455/0,-997.43,-4886.70
 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tПоговорите: Ретиль Страж Природы
 .bankwithdraw 10819,9328,9330 >> Снимите в банке следующие предметы:
->>|T132927:0|t[Wildkin Feather] 
+>>|T132927:0|t[Перо дикого совуха] 
 >>|T134442:0|t[Суперщелк FX] 
 >>|T134300:0|t[Snapshot of Гаммерита] 
 .target Bailey Stonemantle
