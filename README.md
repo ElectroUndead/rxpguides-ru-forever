@@ -8,7 +8,7 @@
 
 ## Что переведено
 
-- **136 гайдов Альянса** для Forever: левелинг и подземелья, включая `RestedXP-Skyborne.lua`.
+- **151 гайд Альянса** для Forever: 136 гайдов левелинга и подземелий, включая `RestedXP-Skyborne.lua`, плюс **15 маг-гайдов**.
 - Русские названия гайдов (`#displayname`), шаги, подсказки, описания действий.
 - Названия квестов, NPC, мобов и предметов — там, где есть подтверждённое имя в русском клиенте.
 - Названия групп и подгрупп в меню, заголовки «Неиспользуемые руководства», пункт `Настройки...` в контекстном меню шага.
@@ -24,13 +24,15 @@ RXPGuides/lang/Guides-ruRU/forever/alliance-04.lua
 RXPGuides/lang/Guides-ruRU/forever/alliance-05.lua
 RXPGuides/lang/Guides-ruRU/forever/alliance-06.lua
 RXPGuides/lang/Guides-ruRU/forever/RestedXP-Skyborne.lua
+RXPGuides/lang/Guides-ruRU/forever/Alliance-Mage-1-12.lua
+RXPGuides/lang/Guides-ruRU/forever/Alliance-Mage-12-21.lua
+RXPGuides/lang/Guides-ruRU/forever/Alliance-ADV-AoE-Mage-1-22.lua
 ```
 
 ## Что не переведено
 
 - Гайды Орды — в бэклоге, в этот пакет не входят.
-- Отдельные маг-гайды (`Alliance-Mage-*`, `Alliance-ADV-AoE-Mage-*`) — не входят в 136 гайдов и остаются английскими.
-- Отдельные имена кастомного контента Forever без подтверждённого русского названия: часть квестов `9xxxx`, мобы Skyborne. `Wildkin Feather` уже переведён как «Перо дикого совуха».
+- Отдельные имена кастомного контента Forever без подтверждённого русского названия: 8 квестов, 95 предметов и 441 NPC/моб (в основном кастомные Forever и Skyborne). `Wildkin Feather` уже переведён как «Перо дикого совуха».
 
 ## Установка
 
